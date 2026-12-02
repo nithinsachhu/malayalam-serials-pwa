@@ -46,7 +46,7 @@
             background-color: var(--bg-dark);
             color: var(--text-main);
             min-height: 100vh;
-            padding-bottom: calc(var(--bottom-nav-height) + 0.75rem + var(--safe-bottom));
+            padding-bottom: calc(var(--bottom-nav-height) + 1rem + var(--safe-bottom));
             overscroll-behavior-y: contain;
             overflow-x: hidden;
         }
@@ -510,14 +510,13 @@
             background: rgba(59, 130, 246, 0.28);
         }
 
-        /* Full-Width Borderless Embed Area Below Detail Card */
+        /* Single-Scroll Full Width Viewer Below Card */
         .fullwidth-viewer {
             display: none;
             width: 100%;
             margin-top: 0.65rem;
             background: var(--bg-dark);
             border-top: 1px solid rgba(59, 130, 246, 0.25);
-            border-bottom: 1px solid rgba(59, 130, 246, 0.25);
             animation: fadeIn 0.18s ease;
         }
 
@@ -526,16 +525,41 @@
         }
 
         .fullwidth-bar {
+            position: sticky;
+            top: 56px;
+            z-index: 40;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 0.5rem;
             padding: 0.5rem 3.5%;
-            background: var(--card-bg);
+            background: rgba(21, 28, 44, 0.97);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             font-size: 0.85rem;
             font-weight: 700;
             color: #60a5fa;
+        }
+
+        .fullwidth-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quick-back-btn {
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            border-radius: 99px;
+            padding: 0.25rem 0.65rem;
+            min-height: 32px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            cursor: pointer;
         }
 
         .fullwidth-close-btn {
@@ -562,13 +586,13 @@
             background: #000;
         }
 
+        /* Tall height with no inner scrollbar so everything scrolls together in one page scroll */
         .page-wrapper {
             position: relative;
-            height: 80vh;
-            min-height: 460px;
+            height: 1850px;
             width: 100%;
-            overflow: hidden;
-            background: #0b0f19;
+            overflow: visible;
+            background: #ffffff;
         }
 
         .video-wrapper iframe,
@@ -583,23 +607,23 @@
 
         /* Loading Overlay inside Viewer */
         .viewer-loading-overlay {
-            position: absolute;
-            inset: 0;
+            position: sticky;
+            top: 110px;
             z-index: 10;
+            min-height: 260px;
             background: rgba(11, 15, 25, 0.94);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 0.75rem;
-            padding: 1.5rem;
+            padding: 2rem 1.5rem;
             text-align: center;
             transition: opacity 0.25s ease;
         }
 
         .viewer-loading-overlay.hidden {
-            opacity: 0;
-            pointer-events: none;
+            display: none;
         }
 
         .viewer-loading-text {
@@ -691,7 +715,7 @@
             <div class="detail-card" id="detailContent"></div>
         </div>
 
-        <!-- Edge-to-Edge Full Width Viewer Below Card -->
+        <!-- Edge-to-Edge Single-Scroll Viewer Below Card -->
         <div id="fullWidthViewer" class="fullwidth-viewer"></div>
     </div>
 
@@ -1044,7 +1068,13 @@
 
             viewer.innerHTML = `
                 <div class="fullwidth-bar">
-                    <span>WATCH NOW</span>
+                    <div class="fullwidth-bar-left">
+                        <button type="button" class="quick-back-btn" onclick="goHome()">
+                            ${getUniformIcon('back')}
+                            Back
+                        </button>
+                        <span>WATCH NOW</span>
+                    </div>
                     <button type="button" class="fullwidth-close-btn" onclick="closeFullWidthViewer()">
                         ${getUniformIcon('close')}
                         അടയ്ക്കുക
@@ -1062,7 +1092,6 @@
             viewer.classList.add('open');
             viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-            // Safety fallback: hide loader after 10s even if an external script blocks onload
             viewerFallbackTimer = setTimeout(hideViewerLoader, 10000);
         }
 
