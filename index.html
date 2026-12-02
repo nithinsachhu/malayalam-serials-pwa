@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <title>സീരിയൽസ്</title>
+    <title>MAA</title>
 
     <!-- PWA & Mobile Meta Tags -->
     <meta name="theme-color" content="#0b0f19">
@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="സീരിയൽസ്">
+    <meta name="apple-mobile-web-app-title" content="MAA">
     <link rel="manifest" href="/manifest.json">
 
     <!-- Embedded App Icon -->
@@ -31,7 +31,7 @@
             --text-muted: #94a3b8;
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
-            --bottom-nav-height: 70px;
+            --bottom-nav-height: 68px;
         }
 
         * {
@@ -46,11 +46,11 @@
             background-color: var(--bg-dark);
             color: var(--text-main);
             min-height: 100vh;
-            padding-bottom: calc(var(--bottom-nav-height) + 1rem + var(--safe-bottom));
+            padding-bottom: calc(var(--bottom-nav-height) + 0.75rem + var(--safe-bottom));
             overscroll-behavior-y: contain;
+            overflow-x: hidden;
         }
 
-        /* Shared Uniform Icon Size */
         .ui-icon {
             width: 18px;
             height: 18px;
@@ -66,7 +66,7 @@
             gap: 0.65rem;
             background: rgba(30, 41, 59, 0.96);
             border-bottom: 1px solid rgba(59, 130, 246, 0.35);
-            padding: calc(0.55rem + var(--safe-top)) 4% 0.55rem;
+            padding: calc(0.5rem + var(--safe-top)) 4% 0.5rem;
         }
 
         .install-banner-left {
@@ -90,8 +90,8 @@
             color: #ffffff;
             border: none;
             border-radius: 99px;
-            padding: 0.45rem 0.9rem;
-            min-height: 36px;
+            padding: 0.4rem 0.85rem;
+            min-height: 34px;
             font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
@@ -102,18 +102,12 @@
             color: var(--text-muted);
             border: none;
             border-radius: 50%;
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: background 0.15s, color 0.15s;
-        }
-
-        .install-close-btn:active {
-            background: rgba(255, 255, 255, 0.22);
-            color: var(--text-main);
         }
 
         header {
@@ -123,15 +117,15 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            padding: 0.8rem 4%;
+            padding: 0.65rem 4%;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             flex-direction: column;
-            gap: 0.65rem;
+            gap: 0.55rem;
         }
 
         body.no-banner header {
-            padding-top: calc(0.8rem + var(--safe-top));
+            padding-top: calc(0.65rem + var(--safe-top));
         }
 
         .header-top {
@@ -142,7 +136,7 @@
         }
 
         .logo {
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 700;
             background: linear-gradient(90deg, #38bdf8, #818cf8);
             -webkit-background-clip: text;
@@ -159,8 +153,8 @@
         }
 
         .search-toggle-btn {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             background: var(--card-bg);
             color: var(--text-main);
@@ -169,7 +163,6 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: background 0.2s, border-color 0.2s, color 0.2s;
         }
 
         .search-toggle-btn.active {
@@ -196,15 +189,14 @@
 
         .search-box input {
             width: 100%;
-            min-height: 46px;
-            padding: 0.65rem 2.6rem 0.65rem 2.6rem;
-            border-radius: 14px;
+            min-height: 44px;
+            padding: 0.55rem 2.5rem 0.55rem 2.5rem;
+            border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.16);
             background: var(--card-bg);
             color: var(--text-main);
             font-size: 16px;
             outline: none;
-            transition: 0.2s;
         }
 
         .search-box input:focus {
@@ -214,7 +206,7 @@
 
         .search-box .search-leading-icon {
             position: absolute;
-            left: 14px;
+            left: 13px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-muted);
@@ -223,14 +215,14 @@
 
         .clear-search {
             position: absolute;
-            right: 10px;
+            right: 9px;
             top: 50%;
             transform: translateY(-50%);
             background: rgba(255, 255, 255, 0.12);
             border: none;
             color: var(--text-main);
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             display: none;
             align-items: center;
@@ -238,42 +230,39 @@
             cursor: pointer;
         }
 
-        /* Bottom Navigation Bar */
+        /* Bottom Navigation Bar - Full-Height Edge-to-Edge Selected Fill */
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
             z-index: 150;
-            background: rgba(15, 23, 42, 0.97);
+            background: rgba(15, 23, 42, 0.98);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 0.35rem 0.4rem calc(0.35rem + var(--safe-bottom));
+            padding: 0 0 var(--safe-bottom) 0;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 0.2rem;
+            gap: 0;
             box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
         }
 
         .nav-item {
             background: transparent;
             border: none;
+            border-radius: 0;
             color: var(--text-muted);
-            min-height: 54px;
-            border-radius: 12px;
+            min-height: 58px;
+            height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.25rem;
+            gap: 0.22rem;
             cursor: pointer;
-            transition: all 0.18s ease;
-            padding: 0.25rem 0.1rem;
-        }
-
-        .nav-item:active {
-            transform: scale(0.95);
+            padding: 0.35rem 0.15rem;
+            transition: background-color 0.16s ease, color 0.16s ease;
         }
 
         .nav-item .nav-label {
@@ -288,23 +277,18 @@
         }
 
         .nav-item.active {
-            background: rgba(59, 130, 246, 0.18);
-            color: #60a5fa;
-        }
-
-        .nav-item.active .ui-icon {
-            color: #60a5fa;
-            transform: translateY(-1px);
+            background-color: rgba(59, 130, 246, 0.24);
+            color: #93c5fd;
         }
 
         .container {
-            padding: 0.9rem 4% 1.5rem;
+            padding: 0.8rem 4% 1.25rem;
         }
 
         .grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1rem;
+            gap: 0.9rem;
         }
 
         @media (min-width: 640px) {
@@ -312,7 +296,7 @@
                 flex-direction: row;
                 justify-content: space-between;
                 align-items: center;
-                padding: 0.9rem 5%;
+                padding: 0.8rem 5%;
             }
             .header-top {
                 width: auto;
@@ -323,7 +307,7 @@
             }
             .grid {
                 grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-                gap: 1.25rem;
+                gap: 1.2rem;
             }
             .bottom-nav {
                 max-width: 680px;
@@ -331,8 +315,7 @@
                 transform: translateX(-50%);
                 border-left: 1px solid rgba(255, 255, 255, 0.1);
                 border-right: 1px solid rgba(255, 255, 255, 0.1);
-                border-top-left-radius: 18px;
-                border-top-right-radius: 18px;
+                border-radius: 0;
             }
             .nav-item .nav-label {
                 font-size: 0.8rem;
@@ -341,8 +324,8 @@
 
         .card {
             background: var(--card-bg);
-            border-radius: 16px;
-            padding: 1.15rem;
+            border-radius: 14px;
+            padding: 1rem;
             text-decoration: none;
             color: inherit;
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -358,37 +341,24 @@
             background: var(--card-hover);
         }
 
-        @media (hover: hover) {
-            .card:hover {
-                transform: translateY(-4px);
-                background: var(--card-hover);
-                box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.5);
-                border-color: rgba(59, 130, 246, 0.4);
-            }
-            .card:hover .watch-btn {
-                background: var(--primary);
-                color: white;
-            }
-        }
-
         .card-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.55rem;
             gap: 0.5rem;
         }
 
         .badge {
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 700;
-            padding: 0.3rem 0.7rem;
-            border-radius: 8px;
+            padding: 0.25rem 0.6rem;
+            border-radius: 7px;
             text-transform: uppercase;
             letter-spacing: 0.4px;
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
+            gap: 0.3rem;
         }
 
         .badge.asianet { background: rgba(234, 179, 8, 0.16); color: #facc15; }
@@ -398,16 +368,16 @@
         .badge.other { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
 
         .date {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
             white-space: nowrap;
         }
 
         .title {
-            font-size: 1.12rem;
+            font-size: 1.15rem;
             font-weight: 700;
-            line-height: 1.55;
-            margin-bottom: 1.1rem;
+            line-height: 1.45;
+            margin-bottom: 0.9rem;
             color: var(--text-main);
         }
 
@@ -415,128 +385,194 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
             background: rgba(59, 130, 246, 0.16);
             color: #60a5fa;
-            min-height: 46px;
-            padding: 0.7rem 1rem;
-            border-radius: 12px;
-            font-size: 0.98rem;
+            min-height: 44px;
+            padding: 0.6rem 0.9rem;
+            border-radius: 11px;
+            font-size: 0.95rem;
             font-weight: 700;
-            transition: 0.2s;
         }
 
+        /* Compact Detail View */
         #detailView {
             display: none;
+            width: 100%;
+            margin: 0.5rem auto 0;
+            animation: fadeIn 0.18s ease;
+        }
+
+        .detail-top-area {
             max-width: 850px;
-            margin: 1rem auto;
-            padding: 0 4% 2rem;
-            animation: fadeIn 0.2s ease;
+            margin: 0 auto;
+            padding: 0 3.5%;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .back-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.4rem;
             background: var(--card-bg);
             color: var(--text-main);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            min-height: 46px;
-            padding: 0.65rem 1.3rem;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            min-height: 38px;
+            padding: 0.4rem 0.95rem;
             border-radius: 99px;
-            font-size: 1rem;
+            font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
-            margin-bottom: 1.1rem;
-            transition: 0.2s;
-        }
-
-        .back-btn:active {
-            background: var(--primary);
-            transform: scale(0.97);
+            margin-bottom: 0.55rem;
         }
 
         .detail-card {
             background: var(--card-bg);
-            border-radius: 18px;
-            padding: 1.25rem;
+            border-radius: 14px;
+            padding: 0.85rem 0.95rem;
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
         }
 
         .detail-title {
-            font-size: 1.3rem;
+            font-size: 1.08rem;
             font-weight: 700;
-            margin: 0.65rem 0 1.1rem;
-            line-height: 1.45;
+            margin: 0.4rem 0 0.7rem;
+            line-height: 1.38;
         }
 
         .links-section-title {
-            font-size: 0.88rem;
+            font-size: 0.78rem;
             font-weight: 700;
             color: #94a3b8;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 0.8rem;
+            letter-spacing: 0.4px;
+            margin-bottom: 0.5rem;
         }
 
         .episode-links-grid {
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            gap: 0.6rem;
         }
 
-        .ep-action-btn {
+        /* WATCH NOW + Side External Icon Button */
+        .watch-row {
+            display: flex;
+            align-items: stretch;
+            gap: 0.45rem;
+            width: 100%;
+        }
+
+        .watch-now-btn {
+            flex: 1;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
+            gap: 0.45rem;
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: white;
-            text-decoration: none;
-            min-height: 54px;
-            padding: 0.95rem 1.25rem;
-            border-radius: 14px;
-            font-size: 1.05rem;
+            color: #ffffff;
+            min-height: 46px;
+            padding: 0.65rem 1rem;
+            border-radius: 12px;
+            font-size: 0.98rem;
             font-weight: 700;
+            letter-spacing: 0.5px;
             border: none;
             cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+        }
+
+        .watch-now-btn:active {
+            transform: scale(0.985);
+        }
+
+        .new-tab-icon-btn {
+            width: 48px;
+            min-height: 46px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(59, 130, 246, 0.16);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            border-radius: 12px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .new-tab-icon-btn:active {
+            transform: scale(0.96);
+            background: rgba(59, 130, 246, 0.28);
+        }
+
+        /* Full-Width Borderless Embed Area Below Detail Card */
+        .fullwidth-viewer {
+            display: none;
             width: 100%;
-            text-align: left;
-            transition: transform 0.15s, box-shadow 0.2s;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            margin-top: 0.65rem;
+            background: var(--bg-dark);
+            border-top: 1px solid rgba(59, 130, 246, 0.25);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.25);
+            animation: fadeIn 0.18s ease;
         }
 
-        .ep-action-btn:active {
-            transform: scale(0.98);
+        .fullwidth-viewer.open {
+            display: block;
         }
 
-        .ep-action-btn.secondary {
-            background: #1e293b;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: none;
-            min-height: 48px;
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            margin-top: 1rem;
+        .fullwidth-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 3.5%;
+            background: var(--card-bg);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .fullwidth-close-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            border: none;
+            border-radius: 99px;
+            padding: 0.25rem 0.7rem;
+            min-height: 32px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            cursor: pointer;
         }
 
         .video-wrapper {
             position: relative;
             padding-bottom: 56.25%;
             height: 0;
+            width: 100%;
             overflow: hidden;
-            border-radius: 12px;
-            margin: 0.75rem 0 1.25rem;
             background: #000;
-            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .video-wrapper iframe {
+        .page-wrapper {
+            position: relative;
+            height: 80vh;
+            min-height: 460px;
+            width: 100%;
+            overflow: hidden;
+            background: #0b0f19;
+        }
+
+        .video-wrapper iframe,
+        .page-wrapper iframe {
             position: absolute;
             top: 0;
             left: 0;
@@ -545,30 +581,54 @@
             border: 0;
         }
 
-        .player-box {
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(59, 130, 246, 0.3);
-            border-radius: 14px;
-            padding: 0.9rem;
-            margin: 0.75rem 0 1.25rem;
+        /* Loading Overlay inside Viewer */
+        .viewer-loading-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            background: rgba(11, 15, 25, 0.94);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: opacity 0.25s ease;
+        }
+
+        .viewer-loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .viewer-loading-text {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .viewer-loading-subtext {
+            font-size: 0.85rem;
+            color: var(--text-muted);
         }
 
         .status-msg {
             text-align: center;
-            padding: 3.5rem 1rem;
+            padding: 3rem 1rem;
             color: var(--text-muted);
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             line-height: 1.6;
         }
 
         .loader {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border: 4px solid rgba(255,255,255,0.1);
             border-left-color: var(--primary);
             border-radius: 50%;
             animation: spin 1s linear infinite;
-            margin: 0 auto 0.85rem;
+            margin: 0 auto 0.75rem;
         }
 
         @keyframes spin {
@@ -622,12 +682,17 @@
     </div>
 
     <div id="detailView">
-        <button class="back-btn" onclick="goHome()">
-            <span id="backBtnIcon"></span>
-            തിരികെ പോകുക (Back)
-        </button>
+        <div class="detail-top-area">
+            <button class="back-btn" onclick="goHome()">
+                <span id="backBtnIcon"></span>
+                Back
+            </button>
 
-        <div class="detail-card" id="detailContent"></div>
+            <div class="detail-card" id="detailContent"></div>
+        </div>
+
+        <!-- Edge-to-Edge Full Width Viewer Below Card -->
+        <div id="fullWidthViewer" class="fullwidth-viewer"></div>
     </div>
 
     <!-- Bottom Navigation Bar -->
@@ -655,7 +720,6 @@
     </nav>
 
     <script>
-        // Uniform SVG Icons (all 18x18, stroke-width 2.2)
         function getUniformIcon(type) {
             if (type === 'search') {
                 return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>`;
@@ -715,14 +779,12 @@
         }
         initStaticIcons();
 
-        // Register Service Worker for PWA
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('/sw.js').catch(() => {});
             });
         }
 
-        // Handle PWA Install Prompt & Close Button
         let deferredPrompt;
         const installBanner = document.getElementById('installBanner');
 
@@ -754,7 +816,6 @@
             deferredPrompt = null;
         }
 
-        // Search Box Toggle
         function toggleSearch() {
             const box = document.getElementById('searchContainer');
             const btn = document.getElementById('searchToggleBtn');
@@ -767,11 +828,28 @@
             }
         }
 
+        // Extracts only the serial name for home cards (removes dates & "Episode" labels)
+        function getSerialNameOnly(rawTitle) {
+            let name = (rawTitle || '')
+                .replace(/\|.*$/, '')
+                .replace(/👉/g, '')
+                .trim();
+
+            name = name.replace(/\b\d{1,2}[\s./-]+\d{1,2}[\s./-]+\d{2,4}\b.*$/i, '');
+            name = name.replace(/\b\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s,.-]*\d{0,4}.*$/i, '');
+            name = name.replace(/\b(20\d{2}|19\d{2})\b.*$/i, '');
+            name = name.replace(/\b(episodes?|ep\.?|എപ്പിസോഡ്|എപ്പിസോഡുകൾ)\b.*$/i, '');
+            name = name.replace(/[\s\-–—:|,./]+$/g, '').trim();
+
+            return name || rawTitle.replace(/\|.*$/, '').replace(/👉/g, '').trim();
+        }
+
         let allPosts = [];
         let currentCategory = 'ALL';
         let nextPostId = 0;
         let mainFeedDone = false;
         let mmtvFeedDone = false;
+        let viewerFallbackTimer = null;
 
         function parseFeedEntries(entries, defaultChannelName, defaultChannelClass) {
             if (!entries || !Array.isArray(entries)) return [];
@@ -868,7 +946,7 @@
 
             posts.forEach(post => {
                 const channel = getChannelInfo(post.categories, post.title, post);
-                const cleanTitle = post.title.replace(/\|.*$/, '').replace(/👉/g, '').trim();
+                const serialName = getSerialNameOnly(post.title);
 
                 const card = document.createElement('div');
                 card.className = 'card';
@@ -880,7 +958,7 @@
                             <span class="badge ${channel.class}">${getUniformIcon(channel.class)}${channel.name}</span>
                             <span class="date">${post.formattedDate}</span>
                         </div>
-                        <div class="title">${cleanTitle}</div>
+                        <div class="title">${serialName}</div>
                     </div>
                     <div class="watch-btn">
                         ${getUniformIcon('play')}
@@ -931,6 +1009,63 @@
             }
         }
 
+        function hideViewerLoader() {
+            if (viewerFallbackTimer) {
+                clearTimeout(viewerFallbackTimer);
+                viewerFallbackTimer = null;
+            }
+            const overlay = document.getElementById('viewerLoadingOverlay');
+            if (overlay) {
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function closeFullWidthViewer() {
+            if (viewerFallbackTimer) {
+                clearTimeout(viewerFallbackTimer);
+                viewerFallbackTimer = null;
+            }
+            const viewer = document.getElementById('fullWidthViewer');
+            viewer.classList.remove('open');
+            viewer.innerHTML = '';
+        }
+
+        function openFullWidthBelow(rawUrl) {
+            const safeUrl = decodeURIComponent(rawUrl);
+            const viewer = document.getElementById('fullWidthViewer');
+
+            if (viewerFallbackTimer) {
+                clearTimeout(viewerFallbackTimer);
+            }
+
+            const embedUrl = getCleanVideoEmbedUrl(safeUrl);
+            const targetSrc = embedUrl || safeUrl;
+            const wrapperClass = embedUrl ? 'video-wrapper' : 'page-wrapper';
+
+            viewer.innerHTML = `
+                <div class="fullwidth-bar">
+                    <span>WATCH NOW</span>
+                    <button type="button" class="fullwidth-close-btn" onclick="closeFullWidthViewer()">
+                        ${getUniformIcon('close')}
+                        അടയ്ക്കുക
+                    </button>
+                </div>
+                <div class="${wrapperClass}">
+                    <div id="viewerLoadingOverlay" class="viewer-loading-overlay" role="status" aria-live="polite">
+                        <div class="loader" style="margin:0;"></div>
+                        <div class="viewer-loading-text">വീഡിയോ ലോഡ് ചെയ്യുന്നു...</div>
+                        <div class="viewer-loading-subtext">ദയവായി അല്പസമയം കാത്തിരിക്കുക</div>
+                    </div>
+                    <iframe src="${targetSrc}" onload="hideViewerLoader()" allowfullscreen allow="autoplay; fullscreen"></iframe>
+                </div>
+            `;
+            viewer.classList.add('open');
+            viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // Safety fallback: hide loader after 10s even if an external script blocks onload
+            viewerFallbackTimer = setTimeout(hideViewerLoader, 10000);
+        }
+
         function openEpisode(postId, pushHistory = true) {
             const post = allPosts.find(p => p.id === postId);
             if (!post) return;
@@ -939,6 +1074,8 @@
                 history.pushState({ view: 'detail', postId }, '', `#episode-${postId}`);
             }
 
+            closeFullWidthViewer();
+
             const channel = getChannelInfo(post.categories, post.title, post);
             const cleanTitle = post.title.replace(/\|.*$/, '').replace(/👉/g, '').trim();
 
@@ -946,10 +1083,10 @@
             const doc = parser.parseFromString(post.rawHtml, 'text/html');
 
             const iframes = Array.from(doc.querySelectorAll('iframe'));
-            let videoHtml = '';
+            let embeddedTopHtml = '';
             iframes.forEach(iframe => {
                 if (iframe.src) {
-                    videoHtml += `<div class="video-wrapper"><iframe src="${iframe.src}" allowfullscreen allow="autoplay; fullscreen"></iframe></div>`;
+                    embeddedTopHtml += `<div class="video-wrapper" style="margin-bottom:0.75rem;border-radius:10px;"><iframe src="${iframe.src}" allowfullscreen allow="autoplay; fullscreen"></iframe></div>`;
                 }
             });
 
@@ -957,45 +1094,43 @@
             let extractedLinks = [];
             anchors.forEach(a => {
                 const href = a.href;
-                let text = a.textContent.replace(/👉/g, '').trim();
                 if (href && href.startsWith('http') && !href.includes('blogger.com/share')) {
-                    const embedUrl = getCleanVideoEmbedUrl(href);
-                    if (!text || text.toUpperCase() === 'PLEASE OPEN') {
-                        text = embedUrl ? 'വീഡിയോ പ്ലേ ചെയ്യുക (Watch Video)' : 'Watch Now (ലിങ്ക് തുറക്കുക)';
-                    }
-                    extractedLinks.push({ text, href, embedUrl });
+                    extractedLinks.push({ href });
                 }
             });
 
             let linksHtml = '';
             if (extractedLinks.length > 0) {
-                linksHtml = `<div class="links-section-title">കാണാനുള്ള ഓപ്ഷനുകൾ (Watch Options)</div><div class="episode-links-grid">`;
+                linksHtml = `<div class="links-section-title">Watch Options</div><div class="episode-links-grid">`;
                 extractedLinks.forEach((link) => {
-                    if (link.embedUrl) {
-                        linksHtml += `
-                            <button onclick="playVideoOnly('${link.embedUrl}', '${link.href}')" class="ep-action-btn">
-                                <span>${link.text}</span>
+                    const encodedHref = encodeURIComponent(link.href);
+                    linksHtml += `
+                        <div class="watch-row">
+                            <button type="button" onclick="openFullWidthBelow('${encodedHref}')" class="watch-now-btn">
                                 ${getUniformIcon('play')}
+                                <span>WATCH NOW</span>
                             </button>
-                        `;
-                    } else {
-                        linksHtml += `
-                            <a href="${link.href}" target="_blank" rel="noopener noreferrer" class="ep-action-btn">
-                                <span>${link.text}</span>
+                            <a href="${link.href}" target="_blank" rel="noopener noreferrer" class="new-tab-icon-btn" aria-label="Open in new tab" title="പുതിയ ടാബിൽ തുറക്കുക">
                                 ${getUniformIcon('external')}
                             </a>
-                        `;
-                    }
+                        </div>
+                    `;
                 });
                 linksHtml += `</div>`;
+            } else if (post.url && post.url !== '#') {
+                const encodedPostUrl = encodeURIComponent(post.url);
+                linksHtml = `
+                    <div class="watch-row">
+                        <button type="button" onclick="openFullWidthBelow('${encodedPostUrl}')" class="watch-now-btn">
+                            ${getUniformIcon('play')}
+                            <span>WATCH NOW</span>
+                        </button>
+                        <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="new-tab-icon-btn" aria-label="Open in new tab" title="പുതിയ ടാബിൽ തുറക്കുക">
+                            ${getUniformIcon('external')}
+                        </a>
+                    </div>
+                `;
             }
-
-            linksHtml += `
-                <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="ep-action-btn secondary">
-                    <span>ഒറിജിനൽ പേജിൽ തുറക്കുക</span>
-                    ${getUniformIcon('external')}
-                </a>
-            `;
 
             document.getElementById('detailContent').innerHTML = `
                 <div class="card-header">
@@ -1003,7 +1138,7 @@
                     <span class="date">${post.formattedDate}</span>
                 </div>
                 <h1 class="detail-title">${cleanTitle}</h1>
-                <div id="playerArea">${videoHtml}</div>
+                ${embeddedTopHtml}
                 ${linksHtml}
             `;
 
@@ -1014,26 +1149,9 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function playVideoOnly(embedUrl, originalUrl) {
-            const playerArea = document.getElementById('playerArea');
-            playerArea.innerHTML = `
-                <div class="player-box">
-                    <div class="video-wrapper" style="margin-top:0;">
-                        <iframe src="${embedUrl}" allowfullscreen allow="autoplay; fullscreen"></iframe>
-                    </div>
-                    <a href="${originalUrl}" target="_blank" rel="noopener noreferrer" class="ep-action-btn secondary" style="margin-top:0.5rem;">
-                        <span>വീഡിയോ ലോഡ് ആകുന്നില്ലെങ്കിൽ ഇവിടെ ക്ലിക്ക് ചെയ്യുക</span>
-                        ${getUniformIcon('external')}
-                    </a>
-                </div>
-            `;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
         function showHomeUI() {
+            closeFullWidthViewer();
             document.getElementById('detailView').style.display = 'none';
-            const playerArea = document.getElementById('playerArea');
-            if (playerArea) playerArea.innerHTML = '';
             document.getElementById('homeView').style.display = 'block';
         }
 
