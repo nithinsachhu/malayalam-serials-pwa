@@ -50,6 +50,72 @@
             overscroll-behavior-y: contain;
         }
 
+        /* Shared Uniform Icon Size */
+        .ui-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        /* Install Prompt Banner with Close Button */
+        .install-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            background: rgba(30, 41, 59, 0.96);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.35);
+            padding: calc(0.55rem + var(--safe-top)) 4% 0.55rem;
+        }
+
+        .install-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .install-banner-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .install-cta-btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 99px;
+            padding: 0.45rem 0.9rem;
+            min-height: 36px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .install-close-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            border: none;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .install-close-btn:active {
+            background: rgba(255, 255, 255, 0.22);
+            color: var(--text-main);
+        }
+
         header {
             background: rgba(11, 15, 25, 0.95);
             backdrop-filter: blur(12px);
@@ -57,11 +123,15 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            padding: calc(0.8rem + var(--safe-top)) 4% 0.8rem;
+            padding: 0.8rem 4%;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             flex-direction: column;
-            gap: 0.7rem;
+            gap: 0.65rem;
+        }
+
+        body.no-banner header {
+            padding-top: calc(0.8rem + var(--safe-top));
         }
 
         .header-top {
@@ -82,23 +152,46 @@
             user-select: none;
         }
 
-        .install-btn {
-            display: none;
+        .header-right {
+            display: flex;
             align-items: center;
-            gap: 0.4rem;
-            background: rgba(59, 130, 246, 0.18);
-            color: #60a5fa;
-            border: 1px solid rgba(59, 130, 246, 0.4);
-            padding: 0.45rem 0.9rem;
-            border-radius: 99px;
-            font-size: 0.85rem;
-            font-weight: 700;
+            gap: 0.5rem;
+        }
+
+        .search-toggle-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .search-toggle-btn.active {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--primary);
+            color: #60a5fa;
         }
 
         .search-box {
             position: relative;
             width: 100%;
+            display: none;
+            animation: slideDown 0.18s ease;
+        }
+
+        .search-box.open {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .search-box input {
@@ -119,14 +212,12 @@
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
         }
 
-        .search-box svg.search-icon {
+        .search-box .search-leading-icon {
             position: absolute;
             left: 14px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-muted);
-            width: 19px;
-            height: 19px;
             pointer-events: none;
         }
 
@@ -141,7 +232,6 @@
             width: 28px;
             height: 28px;
             border-radius: 50%;
-            font-size: 14px;
             display: none;
             align-items: center;
             justify-content: center;
@@ -176,7 +266,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.22rem;
+            gap: 0.25rem;
             cursor: pointer;
             transition: all 0.18s ease;
             padding: 0.25rem 0.1rem;
@@ -202,7 +292,7 @@
             color: #60a5fa;
         }
 
-        .nav-item.active .ch-icon {
+        .nav-item.active .ui-icon {
             color: #60a5fa;
             transform: translateY(-1px);
         }
@@ -221,7 +311,8 @@
             header {
                 flex-direction: row;
                 justify-content: space-between;
-                padding: 1rem 5%;
+                align-items: center;
+                padding: 0.9rem 5%;
             }
             .header-top {
                 width: auto;
@@ -305,17 +396,6 @@
         .badge.surya { background: rgba(249, 115, 22, 0.16); color: #fb923c; }
         .badge.mazhavil { background: rgba(236, 72, 153, 0.16); color: #f472b6; }
         .badge.other { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
-
-        .ch-icon {
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
-        }
-
-        .badge .ch-icon {
-            width: 14px;
-            height: 14px;
-        }
 
         .date {
             font-size: 0.82rem;
@@ -496,20 +576,38 @@
         }
     </style>
 </head>
-<body>
+<body class="no-banner">
+
+    <!-- Install Popup / Banner with Close Button -->
+    <div id="installBanner" class="install-banner" role="region" aria-label="Install App">
+        <div class="install-banner-left">
+            <span id="installBannerIcon"></span>
+            <span>ഹോം സ്ക്രീനിൽ ആപ്പ് ചേർക്കാം</span>
+        </div>
+        <div class="install-banner-actions">
+            <button type="button" class="install-cta-btn" onclick="installApp()">ഇൻസ്റ്റാൾ</button>
+            <button type="button" class="install-close-btn" onclick="dismissInstallBanner()" aria-label="Close install prompt">
+                <span id="closeIconSlot"></span>
+            </button>
+        </div>
+    </div>
 
     <header>
         <div class="header-top">
             <div class="logo" onclick="goHome()">സീരിയൽസ്</div>
-            <button id="installBtn" class="install-btn" onclick="installApp()">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
-                ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക
-            </button>
+            <div class="header-right">
+                <button type="button" id="searchToggleBtn" class="search-toggle-btn" onclick="toggleSearch()" aria-label="Search serials" aria-expanded="false">
+                    <span id="headerSearchIcon"></span>
+                </button>
+            </div>
         </div>
+
         <div class="search-box" id="searchContainer">
-            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <span class="search-leading-icon" id="inputSearchIcon"></span>
             <input type="search" id="searchInput" placeholder="സീരിയൽ തിരയുക (Search)..." oninput="handleSearchInput()">
-            <button type="button" id="clearSearchBtn" class="clear-search" onclick="clearSearch()" aria-label="Clear search">✕</button>
+            <button type="button" id="clearSearchBtn" class="clear-search" onclick="clearSearch()" aria-label="Clear search">
+                <span id="clearIconSlot"></span>
+            </button>
         </div>
     </header>
 
@@ -525,7 +623,7 @@
 
     <div id="detailView">
         <button class="back-btn" onclick="goHome()">
-            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            <span id="backBtnIcon"></span>
             തിരികെ പോകുക (Back)
         </button>
 
@@ -557,65 +655,119 @@
     </nav>
 
     <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js').catch(() => {});
-            });
+        // Uniform SVG Icons (all 18x18, stroke-width 2.2)
+        function getUniformIcon(type) {
+            if (type === 'search') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>`;
+            }
+            if (type === 'close') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg>`;
+            }
+            if (type === 'download') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 20h16"></path></svg>`;
+            }
+            if (type === 'back') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>`;
+            }
+            if (type === 'external') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M10 14L20 4"></path><path d="M20 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1h5"></path></svg>`;
+            }
+            if (type === 'play') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
+            }
+            if (type === 'other') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path></svg>`;
+            }
+            if (type === 'asianet') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 4 21 20 3 20"></polygon></svg>`;
+            }
+            if (type === 'zee') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14L5 19h14"></path></svg>`;
+            }
+            if (type === 'surya') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>`;
+            }
+            if (type === 'mazhavil') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17a9 9 0 0 1 18 0"></path><path d="M7 17a5 5 0 0 1 10 0"></path></svg>`;
+            }
+            return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polygon points="10 9 15 12 10 15"></polygon></svg>`;
         }
 
-        let deferredPrompt;
-        const installBtn = document.getElementById('installBtn');
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            installBtn.style.display = 'inline-flex';
-        });
+        function initStaticIcons() {
+            document.getElementById('installBannerIcon').innerHTML = getUniformIcon('download');
+            document.getElementById('closeIconSlot').innerHTML = getUniformIcon('close');
+            document.getElementById('headerSearchIcon').innerHTML = getUniformIcon('search');
+            document.getElementById('inputSearchIcon').innerHTML = getUniformIcon('search');
+            document.getElementById('clearIconSlot').innerHTML = getUniformIcon('close');
+            document.getElementById('backBtnIcon').innerHTML = getUniformIcon('back');
 
-        async function installApp() {
-            if (!deferredPrompt) return;
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            if (outcome === 'accepted') {
-                installBtn.style.display = 'none';
-            }
-            deferredPrompt = null;
-        }
-
-        let allPosts = [];
-        function getChannelIconSvg(channelClass) {
-            if (channelClass === 'other') {
-                return `<svg class="ch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path></svg>`;
-            }
-            if (channelClass === 'asianet') {
-                return `<svg class="ch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 3 21 20 3 20"></polygon></svg>`;
-            }
-            if (channelClass === 'zee') {
-                return `<svg class="ch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 8.5h7l-7 7h7" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
-            }
-            if (channelClass === 'surya') {
-                return `<svg class="ch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="5"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path></svg>`;
-            }
-            if (channelClass === 'mazhavil') {
-                return `<svg class="ch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 17a9 9 0 0 1 18 0"></path><path d="M7 17a5 5 0 0 1 10 0"></path></svg>`;
-            }
-            return `<svg class="ch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polygon points="10 9 15 12 10 15"></polygon></svg>`;
-        }
-
-        function initNavIcons() {
-            const map = {
+            const navMap = {
                 'nav-icon-all': 'other',
                 'nav-icon-asianet': 'asianet',
                 'nav-icon-zee': 'zee',
                 'nav-icon-surya': 'surya',
                 'nav-icon-mazhavil': 'mazhavil'
             };
-            Object.entries(map).forEach(([id, cls]) => {
+            Object.entries(navMap).forEach(([id, iconType]) => {
                 const el = document.getElementById(id);
-                if (el) el.innerHTML = getChannelIconSvg(cls);
+                if (el) el.innerHTML = getUniformIcon(iconType);
             });
         }
-        initNavIcons();
+        initStaticIcons();
 
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+
+        // Handle PWA Install Prompt & Close Button
+        let deferredPrompt;
+        const installBanner = document.getElementById('installBanner');
+
+        function setBannerState(show) {
+            installBanner.style.display = show ? 'flex' : 'none';
+            document.body.classList.toggle('no-banner', !show);
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if (!sessionStorage.getItem('installBannerDismissed')) {
+                setBannerState(true);
+            }
+        });
+
+        function dismissInstallBanner() {
+            sessionStorage.setItem('installBannerDismissed', '1');
+            setBannerState(false);
+        }
+
+        async function installApp() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                setBannerState(false);
+            }
+            deferredPrompt = null;
+        }
+
+        // Search Box Toggle
+        function toggleSearch() {
+            const box = document.getElementById('searchContainer');
+            const btn = document.getElementById('searchToggleBtn');
+            const input = document.getElementById('searchInput');
+            const isOpen = box.classList.toggle('open');
+            btn.classList.toggle('active', isOpen);
+            btn.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) {
+                input.focus();
+            }
+        }
+
+        let allPosts = [];
         let currentCategory = 'ALL';
         let nextPostId = 0;
         let mainFeedDone = false;
@@ -725,13 +877,13 @@
                 card.innerHTML = `
                     <div>
                         <div class="card-header">
-                            <span class="badge ${channel.class}">${getChannelIconSvg(channel.class)}${channel.name}</span>
+                            <span class="badge ${channel.class}">${getUniformIcon(channel.class)}${channel.name}</span>
                             <span class="date">${post.formattedDate}</span>
                         </div>
                         <div class="title">${cleanTitle}</div>
                     </div>
                     <div class="watch-btn">
-                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        ${getUniformIcon('play')}
                         എപ്പിസോഡ് കാണുക
                     </div>
                 `;
@@ -809,7 +961,7 @@
                 if (href && href.startsWith('http') && !href.includes('blogger.com/share')) {
                     const embedUrl = getCleanVideoEmbedUrl(href);
                     if (!text || text.toUpperCase() === 'PLEASE OPEN') {
-                        text = embedUrl ? '▶ വീഡിയോ പ്ലേ ചെയ്യുക (Watch Video)' : '▶ Watch Now (ലിങ്ക് തുറക്കുക)';
+                        text = embedUrl ? 'വീഡിയോ പ്ലേ ചെയ്യുക (Watch Video)' : 'Watch Now (ലിങ്ക് തുറക്കുക)';
                     }
                     extractedLinks.push({ text, href, embedUrl });
                 }
@@ -823,14 +975,14 @@
                         linksHtml += `
                             <button onclick="playVideoOnly('${link.embedUrl}', '${link.href}')" class="ep-action-btn">
                                 <span>${link.text}</span>
-                                <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                ${getUniformIcon('play')}
                             </button>
                         `;
                     } else {
                         linksHtml += `
                             <a href="${link.href}" target="_blank" rel="noopener noreferrer" class="ep-action-btn">
                                 <span>${link.text}</span>
-                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                ${getUniformIcon('external')}
                             </a>
                         `;
                     }
@@ -841,13 +993,13 @@
             linksHtml += `
                 <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="ep-action-btn secondary">
                     <span>ഒറിജിനൽ പേജിൽ തുറക്കുക</span>
-                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    ${getUniformIcon('external')}
                 </a>
             `;
 
             document.getElementById('detailContent').innerHTML = `
                 <div class="card-header">
-                    <span class="badge ${channel.class}">${getChannelIconSvg(channel.class)}${channel.name}</span>
+                    <span class="badge ${channel.class}">${getUniformIcon(channel.class)}${channel.name}</span>
                     <span class="date">${post.formattedDate}</span>
                 </div>
                 <h1 class="detail-title">${cleanTitle}</h1>
@@ -856,7 +1008,8 @@
             `;
 
             document.getElementById('homeView').style.display = 'none';
-            document.getElementById('searchContainer').style.display = 'none';
+            document.getElementById('searchContainer').classList.remove('open');
+            document.getElementById('searchToggleBtn').classList.remove('active');
             document.getElementById('detailView').style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -870,7 +1023,7 @@
                     </div>
                     <a href="${originalUrl}" target="_blank" rel="noopener noreferrer" class="ep-action-btn secondary" style="margin-top:0.5rem;">
                         <span>വീഡിയോ ലോഡ് ആകുന്നില്ലെങ്കിൽ ഇവിടെ ക്ലിക്ക് ചെയ്യുക</span>
-                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        ${getUniformIcon('external')}
                     </a>
                 </div>
             `;
@@ -882,7 +1035,6 @@
             const playerArea = document.getElementById('playerArea');
             if (playerArea) playerArea.innerHTML = '';
             document.getElementById('homeView').style.display = 'block';
-            document.getElementById('searchContainer').style.display = 'block';
         }
 
         function goHome() {
