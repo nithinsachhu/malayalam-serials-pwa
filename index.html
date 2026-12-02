@@ -430,6 +430,10 @@
             margin-bottom: 0.55rem;
         }
 
+        .back-btn.hidden-when-watching {
+            display: none;
+        }
+
         .detail-card {
             background: var(--card-bg);
             border-radius: 14px;
@@ -442,15 +446,6 @@
             font-weight: 700;
             margin: 0.4rem 0 0.7rem;
             line-height: 1.38;
-        }
-
-        .links-section-title {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: #94a3b8;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            margin-bottom: 0.5rem;
         }
 
         .episode-links-grid {
@@ -484,10 +479,16 @@
             border: none;
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+            transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
         }
 
         .watch-now-btn:active {
             transform: scale(0.985);
+        }
+
+        .watch-now-btn.watching {
+            background: linear-gradient(135deg, #059669, #10b981);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
         }
 
         .new-tab-icon-btn {
@@ -526,25 +527,19 @@
 
         .fullwidth-bar {
             position: sticky;
-            top: 56px;
+            top: 54px;
             z-index: 40;
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-start;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.6rem;
             padding: 0.5rem 3.5%;
             background: rgba(21, 28, 44, 0.97);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             font-weight: 700;
             color: #60a5fa;
-        }
-
-        .fullwidth-bar-left {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
         }
 
         .quick-back-btn {
@@ -552,24 +547,9 @@
             color: #93c5fd;
             border: 1px solid rgba(59, 130, 246, 0.35);
             border-radius: 99px;
-            padding: 0.25rem 0.65rem;
-            min-height: 32px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.25rem;
-            cursor: pointer;
-        }
-
-        .fullwidth-close-btn {
-            background: rgba(255, 255, 255, 0.12);
-            color: var(--text-main);
-            border: none;
-            border-radius: 99px;
             padding: 0.25rem 0.7rem;
             min-height: 32px;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
@@ -581,12 +561,12 @@
             position: relative;
             padding-bottom: 56.25%;
             height: 0;
+            min-height: 320px;
             width: 100%;
             overflow: hidden;
             background: #000;
         }
 
-        /* Tall height with no inner scrollbar so everything scrolls together in one page scroll */
         .page-wrapper {
             position: relative;
             height: 1850px;
@@ -605,35 +585,45 @@
             border: 0;
         }
 
-        /* Loading Overlay inside Viewer */
+        /* Dark viewer loading backdrop + visible text near top of mobile viewport */
         .viewer-loading-overlay {
-            position: sticky;
-            top: 110px;
-            z-index: 10;
-            min-height: 260px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 15;
             background: rgba(11, 15, 25, 0.94);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            padding: 2rem 1.5rem;
+            justify-content: flex-start;
+            padding: 20vh 1.5rem 2rem;
             text-align: center;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.22s ease;
         }
 
         .viewer-loading-overlay.hidden {
             display: none;
         }
 
+        .viewer-loading-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
         .viewer-loading-text {
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: var(--text-main);
         }
 
         .viewer-loading-subtext {
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
         }
 
@@ -707,7 +697,7 @@
 
     <div id="detailView">
         <div class="detail-top-area">
-            <button class="back-btn" onclick="goHome()">
+            <button type="button" id="topBackBtn" class="back-btn" onclick="goHome()">
                 <span id="backBtnIcon"></span>
                 Back
             </button>
@@ -762,6 +752,9 @@
             }
             if (type === 'play') {
                 return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
+            }
+            if (type === 'check') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`;
             }
             if (type === 'other') {
                 return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path></svg>`;
@@ -852,7 +845,6 @@
             }
         }
 
-        // Extracts only the serial name for home cards (removes dates & "Episode" labels)
         function getSerialNameOnly(rawTitle) {
             let name = (rawTitle || '')
                 .replace(/\|.*$/, '')
@@ -1033,6 +1025,20 @@
             }
         }
 
+        function updateTopBackButtonVisibility() {
+            const topBackBtn = document.getElementById('topBackBtn');
+            const overlay = document.getElementById('viewerLoadingOverlay');
+            const activeGreenBtn = document.querySelector('.watch-now-btn.watching');
+            const isFrameLoaded = !overlay || overlay.classList.contains('hidden');
+
+            if (!topBackBtn) return;
+            if (activeGreenBtn && isFrameLoaded) {
+                topBackBtn.classList.add('hidden-when-watching');
+            } else {
+                topBackBtn.classList.remove('hidden-when-watching');
+            }
+        }
+
         function hideViewerLoader() {
             if (viewerFallbackTimer) {
                 clearTimeout(viewerFallbackTimer);
@@ -1042,6 +1048,7 @@
             if (overlay) {
                 overlay.classList.add('hidden');
             }
+            updateTopBackButtonVisibility();
         }
 
         function closeFullWidthViewer() {
@@ -1052,11 +1059,31 @@
             const viewer = document.getElementById('fullWidthViewer');
             viewer.classList.remove('open');
             viewer.innerHTML = '';
+            updateTopBackButtonVisibility();
         }
 
-        function openFullWidthBelow(rawUrl) {
+        function markActiveWatchButton(clickedBtn) {
+            document.querySelectorAll('.watch-now-btn').forEach(btn => {
+                btn.classList.remove('watching');
+                const idleLabel = btn.getAttribute('data-idle-label') || 'WATCH NOW';
+                btn.innerHTML = `${getUniformIcon('play')}<span>${idleLabel}</span>`;
+            });
+
+            if (clickedBtn) {
+                clickedBtn.classList.add('watching');
+                const watchingLabel = clickedBtn.getAttribute('data-watching-label') || 'WATCHING NOW';
+                clickedBtn.innerHTML = `${getUniformIcon('check')}<span>${watchingLabel}</span>`;
+            }
+            updateTopBackButtonVisibility();
+        }
+
+        function openFullWidthBelow(rawUrl, clickedBtn) {
             const safeUrl = decodeURIComponent(rawUrl);
             const viewer = document.getElementById('fullWidthViewer');
+
+            if (clickedBtn) {
+                markActiveWatchButton(clickedBtn);
+            }
 
             if (viewerFallbackTimer) {
                 clearTimeout(viewerFallbackTimer);
@@ -1068,28 +1095,25 @@
 
             viewer.innerHTML = `
                 <div class="fullwidth-bar">
-                    <div class="fullwidth-bar-left">
-                        <button type="button" class="quick-back-btn" onclick="goHome()">
-                            ${getUniformIcon('back')}
-                            Back
-                        </button>
-                        <span>WATCH NOW</span>
-                    </div>
-                    <button type="button" class="fullwidth-close-btn" onclick="closeFullWidthViewer()">
-                        ${getUniformIcon('close')}
-                        അടയ്ക്കുക
+                    <button type="button" class="quick-back-btn" onclick="goHome()">
+                        ${getUniformIcon('back')}
+                        Back
                     </button>
+                    <span>WATCH IT</span>
                 </div>
                 <div class="${wrapperClass}">
                     <div id="viewerLoadingOverlay" class="viewer-loading-overlay" role="status" aria-live="polite">
-                        <div class="loader" style="margin:0;"></div>
-                        <div class="viewer-loading-text">വീഡിയോ ലോഡ് ചെയ്യുന്നു...</div>
-                        <div class="viewer-loading-subtext">ദയവായി അല്പസമയം കാത്തിരിക്കുക</div>
+                        <div class="viewer-loading-content">
+                            <div class="loader" style="margin:0;"></div>
+                            <div class="viewer-loading-text">വീഡിയോ ലോഡ് ചെയ്യുന്നു...</div>
+                            <div class="viewer-loading-subtext">ദയവായി അല്പസമയം കാത്തിരിക്കുക</div>
+                        </div>
                     </div>
                     <iframe src="${targetSrc}" onload="hideViewerLoader()" allowfullscreen allow="autoplay; fullscreen"></iframe>
                 </div>
             `;
             viewer.classList.add('open');
+            updateTopBackButtonVisibility();
             viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
             viewerFallbackTimer = setTimeout(hideViewerLoader, 10000);
@@ -1130,14 +1154,18 @@
 
             let linksHtml = '';
             if (extractedLinks.length > 0) {
-                linksHtml = `<div class="links-section-title">Watch Options</div><div class="episode-links-grid">`;
-                extractedLinks.forEach((link) => {
+                const isMultiple = extractedLinks.length > 1;
+                linksHtml = `<div class="episode-links-grid">`;
+                extractedLinks.forEach((link, idx) => {
                     const encodedHref = encodeURIComponent(link.href);
+                    const num = idx + 1;
+                    const idleLabel = isMultiple ? `WATCH NOW ${num}` : 'WATCH NOW';
+                    const watchingLabel = isMultiple ? `WATCHING NOW ${num}` : 'WATCHING NOW';
                     linksHtml += `
                         <div class="watch-row">
-                            <button type="button" onclick="openFullWidthBelow('${encodedHref}')" class="watch-now-btn">
+                            <button type="button" data-idle-label="${idleLabel}" data-watching-label="${watchingLabel}" onclick="openFullWidthBelow('${encodedHref}', this)" class="watch-now-btn">
                                 ${getUniformIcon('play')}
-                                <span>WATCH NOW</span>
+                                <span>${idleLabel}</span>
                             </button>
                             <a href="${link.href}" target="_blank" rel="noopener noreferrer" class="new-tab-icon-btn" aria-label="Open in new tab" title="പുതിയ ടാബിൽ തുറക്കുക">
                                 ${getUniformIcon('external')}
@@ -1150,7 +1178,7 @@
                 const encodedPostUrl = encodeURIComponent(post.url);
                 linksHtml = `
                     <div class="watch-row">
-                        <button type="button" onclick="openFullWidthBelow('${encodedPostUrl}')" class="watch-now-btn">
+                        <button type="button" data-idle-label="WATCH NOW" data-watching-label="WATCHING NOW" onclick="openFullWidthBelow('${encodedPostUrl}', this)" class="watch-now-btn">
                             ${getUniformIcon('play')}
                             <span>WATCH NOW</span>
                         </button>
@@ -1175,6 +1203,7 @@
             document.getElementById('searchContainer').classList.remove('open');
             document.getElementById('searchToggleBtn').classList.remove('active');
             document.getElementById('detailView').style.display = 'block';
+            updateTopBackButtonVisibility();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
