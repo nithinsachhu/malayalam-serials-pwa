@@ -3,15 +3,23 @@
   "short_name": "MAA",
   "description": "മലയാളം സീരിയലുകൾ എളുപ്പത്തിൽ കാണാം",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f4f7fb",
   "theme_color": "#f8fafc",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231e293b'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='%2338bdf8' stroke-width='16'/%3E%3Cpolygon points='200,156 368,256 200,356' fill='%233b82f6'/%3E%3C/svg%3E",
+      "src": "./images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
