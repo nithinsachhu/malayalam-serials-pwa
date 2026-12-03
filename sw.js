@@ -1,8 +1,8 @@
-const CACHE_NAME = 'serials-pwa-v1';
+const CACHE_NAME = 'serials-pwa-v2';
 const APP_SHELL = [
-  '/',
-  '/index.html',
-  '/manifest.json'
+  './',
+  './index.html',
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -27,8 +27,12 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-  // Always fetch live serial feeds from the network
-  if (url.hostname.includes('showpm.in') || url.hostname.includes('blogspot.com')) {
+  // Always fetch live serial and BB-8 feeds from the network
+  if (
+    url.hostname.includes('showpm.in') ||
+    url.hostname.includes('blogspot.com') ||
+    url.hostname.includes('kuthira.shop')
+  ) {
     return;
   }
 
