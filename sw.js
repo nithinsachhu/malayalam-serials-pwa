@@ -1,8 +1,10 @@
-const CACHE_NAME = 'serials-pwa-v2';
+const CACHE_NAME = 'serials-pwa-v3';
 const APP_SHELL = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './images/icon-192.png',
+  './images/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
