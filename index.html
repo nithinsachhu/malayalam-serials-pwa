@@ -864,6 +864,14 @@
     </nav>
 
     <script>
+        const DEFAULT_FEED_CONFIG = {
+            mainFeedHosts: ['https://www.showpm.club', 'https://www.showpm.in'],
+            mmtvFeedHost: 'https://showdadyhome.blogspot.com',
+            bb8FeedHost: 'https://www.kuthira.shop'
+        };
+
+        let activeFeedConfig = { ...DEFAULT_FEED_CONFIG };
+
         function getUniformIcon(type) {
             if (type === 'search') {
                 return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>`;
@@ -1054,7 +1062,7 @@
         function withMobileQuery(rawUrl) {
             try {
                 const parsed = new URL(rawUrl);
-                if (parsed.hostname.toLowerCase().includes('showpm.club') && !parsed.searchParams.has('m')) {
+                if (parsed.hostname.toLowerCase().includes('showpm.') && !parsed.searchParams.has('m')) {
                     parsed.searchParams.set('m', '1');
                 }
                 return parsed.toString();
@@ -1151,7 +1159,7 @@
 
         function loadExtraFeeds() {
             const mmtvScript = document.createElement('script');
-            mmtvScript.src = 'https://showdadyhome.blogspot.com/feeds/posts/default/-/mmtv?alt=json-in-script&max-results=60&callback=handleMmtvFeed';
+            mmtvScript.src = `${activeFeedConfig.mmtvFeedHost}/feeds/posts/default/-/mmtv?alt=json-in-script&max-results=60&callback=handleMmtvFeed`;
             mmtvScript.onerror = function() {
                 mmtvFeedDone = true;
                 updatePostsView();
@@ -1159,12 +1167,52 @@
             document.body.appendChild(mmtvScript);
 
             const bb8Script = document.createElement('script');
-            bb8Script.src = 'https://www.kuthira.shop/feeds/posts/default/-/bb08?alt=json-in-script&max-results=60&callback=handleBb8Feed';
+            bb8Script.src = `${activeFeedConfig.bb8FeedHost}/feeds/posts/default/-/bb08?alt=json-in-script&max-results=60&callback=handleBb8Feed`;
             bb8Script.onerror = function() {
                 bb8FeedDone = true;
                 updatePostsView();
             };
             document.body.appendChild(bb8Script);
+        }
+
+        function tryMainFeedHost(index) {
+            const hosts = activeFeedConfig.mainFeedHosts;
+            if (!hosts || index >= hosts.length) {
+                mainFeedDone = true;
+                updatePostsView();
+                loadExtraFeeds();
+                return;
+            }
+
+            const hostUrl = hosts[index].replace(/\/+$/, '');
+            const script = document.createElement('script');
+            let settled = false;
+
+            const fallbackToNext = () => {
+                if (settled) return;
+                settled = true;
+                tryMainFeedHost(index + 1);
+            };
+
+            const prevHandleFeed = window.handleFeed;
+            window.handleFeed = function(json) {
+                const entries = json && json.feed ? json.feed.entry : null;
+                if (Array.isArray(entries) && entries.length > 0) {
+                    settled = true;
+                    window.handleFeed = prevHandleFeed;
+                    prevHandleFeed(json);
+                } else {
+                    window.handleFeed = prevHandleFeed;
+                    fallbackToNext();
+                }
+            };
+
+            script.src = `${hostUrl}/feeds/posts/default?alt=json-in-script&max-results=60&callback=handleFeed`;
+            script.onerror = function() {
+                window.handleFeed = prevHandleFeed;
+                fallbackToNext();
+            };
+            document.body.appendChild(script);
         }
 
         window.handleFeed = function(json) {
@@ -1179,6 +1227,27 @@
             updatePostsView();
             loadExtraFeeds();
         };
+
+        async function startAppFeeds() {
+            try {
+                const res = await fetch('./config.json', { cache: 'no-store' });
+                if (res.ok) {
+                    const remoteCfg = await res.json();
+                    const hosts = Array.isArray(remoteCfg.mainFeedHosts) && remoteCfg.mainFeedHosts.length > 0
+                        ? remoteCfg.mainFeedHosts
+                        : (remoteCfg.mainFeedHost ? [remoteCfg.mainFeedHost, ...DEFAULT_FEED_CONFIG.mainFeedHosts] : DEFAULT_FEED_CONFIG.mainFeedHosts);
+
+                    activeFeedConfig = {
+                        mainFeedHosts: [...new Set(hosts)],
+                        mmtvFeedHost: remoteCfg.mmtvFeedHost || DEFAULT_FEED_CONFIG.mmtvFeedHost,
+                        bb8FeedHost: remoteCfg.bb8FeedHost || DEFAULT_FEED_CONFIG.bb8FeedHost
+                    };
+                }
+            } catch (e) {
+                activeFeedConfig = { ...DEFAULT_FEED_CONFIG };
+            }
+            tryMainFeedHost(0);
+        }
 
         function getChannelInfo(categories, title, postObj) {
             if (postObj && postObj.defaultChannelName && postObj.defaultChannelClass) {
@@ -1234,12 +1303,12 @@
         /* Per-show / per-channel mobile frame crop & mask configuration */
         function getChannelFrameConfig(frameKey) {
             const configs = {
-                pavithram: { topOffset: -165, height: 400, maskHeight: 165 },
+                pavithram: { topOffset: -190, height: 400, maskHeight: 160 },
                 asianet:   { topOffset: -305, height: 265, maskHeight: 18 },
                 zee:       { topOffset: -305, height: 265, maskHeight: 18 },
                 surya:     { topOffset: -305, height: 265, maskHeight: 18 },
                 mazhavil:  { topOffset: -305, height: 265, maskHeight: 18 },
-                bb8:       { topOffset: -255, height: 400, maskHeight: 165 },
+                bb8:       { topOffset: -255, height: 420, maskHeight: 165 },
                 other:     { topOffset: -305, height: 265, maskHeight: 18 }
             };
             return configs[frameKey] || configs.other;
@@ -1570,13 +1639,7 @@
             renderPosts(filtered);
         }
 
-        const script = document.createElement('script');
-        script.src = 'https://www.showpm.club/feeds/posts/default?alt=json-in-script&max-results=60&callback=handleFeed';
-        script.onerror = function() {
-            mainFeedDone = true;
-            loadExtraFeeds();
-        };
-        document.body.appendChild(script);
+        startAppFeeds();
     </script>
 </body>
 </html>
