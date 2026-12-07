@@ -644,7 +644,7 @@
             border: 0;
         }
 
-        /* Tighter Crop Around Video Box Only */
+        /* Default Mobile Frame Crop (Overridden per channel/show via inline styles) */
         .page-wrapper {
             position: relative;
             height: 265px;
@@ -701,15 +701,6 @@
             }
             .nav-item .nav-label {
                 font-size: 0.8rem;
-            }
-            .page-wrapper {
-                height: 340px !important;
-            }
-            .page-wrapper iframe {
-                top: -315px !important;
-            }
-            .comment-mask {
-                height: 18px !important;
             }
         }
 
@@ -1044,9 +1035,14 @@
             return getSerialNameOnly(rawTitle);
         }
 
+        function isPavithramTitle(title) {
+            const t = (title || '').toLowerCase();
+            return t.includes('പവിത്രം') || t.includes('pavithram');
+        }
+
         function isPavithramOrBiggBoss(channelClass, title) {
             const t = (title || '').toLowerCase();
-            const isPavithram = t.includes('പവിത്രം') || t.includes('pavithram');
+            const isPavithram = isPavithramTitle(title);
             const isBiggBoss =
                 channelClass === 'bb8' ||
                 t.includes('bigg boss') ||
@@ -1235,17 +1231,18 @@
             });
         }
 
-        /* Tighter mobile frame crop focused on the video player box */
-        function getChannelFrameConfig(channelClass) {
+        /* Per-show / per-channel mobile frame crop & mask configuration */
+        function getChannelFrameConfig(frameKey) {
             const configs = {
-                asianet:  { topOffset: -305, height: 265, maskHeight: 18 },
-                zee:      { topOffset: -305, height: 265, maskHeight: 18 },
-                surya:    { topOffset: -305, height: 265, maskHeight: 18 },
-                mazhavil: { topOffset: -305, height: 265, maskHeight: 18 },
-                bb8:      { topOffset: -255, height: 420, maskHeight: 165 },
-                other:    { topOffset: -305, height: 265, maskHeight: 18 }
+                pavithram: { topOffset: -190, height: 400, maskHeight: 160 },
+                asianet:   { topOffset: -305, height: 265, maskHeight: 18 },
+                zee:       { topOffset: -305, height: 265, maskHeight: 18 },
+                surya:     { topOffset: -305, height: 265, maskHeight: 18 },
+                mazhavil:  { topOffset: -305, height: 265, maskHeight: 18 },
+                bb8:       { topOffset: -255, height: 420, maskHeight: 165 },
+                other:     { topOffset: -305, height: 265, maskHeight: 18 }
             };
-            return configs[channelClass] || configs.other;
+            return configs[frameKey] || configs.other;
         }
 
         function getCleanVideoEmbedUrl(rawUrl) {
@@ -1340,7 +1337,7 @@
             updateTopBackButtonVisibility();
         }
 
-        function openFullWidthBelow(rawUrl, clickedBtn, channelClass = 'other') {
+        function openFullWidthBelow(rawUrl, clickedBtn, frameKey = 'other') {
             const safeUrl = decodeURIComponent(rawUrl);
             const viewer = document.getElementById('fullWidthViewer');
 
@@ -1355,7 +1352,7 @@
             const embedUrl = getCleanVideoEmbedUrl(safeUrl);
             const targetSrc = embedUrl || safeUrl;
             const wrapperClass = embedUrl ? 'video-wrapper' : 'page-wrapper';
-            const cfg = getChannelFrameConfig(channelClass);
+            const cfg = getChannelFrameConfig(frameKey);
 
             const commentMaskHtml = embedUrl
                 ? ''
@@ -1406,6 +1403,7 @@
 
             const channel = getChannelInfo(post.categories, post.title, post);
             const cleanTitle = cleanFullShowTitle(post.title);
+            const frameKey = isPavithramTitle(post.title) ? 'pavithram' : channel.class;
             const useOldLinkFlow = isPavithramOrBiggBoss(channel.class, post.title);
 
             const parser = new DOMParser();
@@ -1436,7 +1434,7 @@
                     const watchingLabel = isMultiple ? `WATCHING NOW ${num}` : 'WATCHING NOW';
                     linksHtml += `
                         <div class="watch-row">
-                            <button type="button" data-idle-label="${idleLabel}" data-watching-label="${watchingLabel}" onclick="openFullWidthBelow('${encodedHref}', this, '${channel.class}')" class="watch-now-btn">
+                            <button type="button" data-idle-label="${idleLabel}" data-watching-label="${watchingLabel}" onclick="openFullWidthBelow('${encodedHref}', this, '${frameKey}')" class="watch-now-btn">
                                 ${getUniformIcon('play')}
                                 <span>${idleLabel}</span>
                             </button>
@@ -1451,7 +1449,7 @@
                 const encodedPostUrl = encodeURIComponent(targetUrl);
                 linksHtml = `
                     <div class="watch-row">
-                        <button type="button" data-idle-label="WATCH NOW" data-watching-label="WATCHING NOW" onclick="openFullWidthBelow('${encodedPostUrl}', this, '${channel.class}')" class="watch-now-btn">
+                        <button type="button" data-idle-label="WATCH NOW" data-watching-label="WATCHING NOW" onclick="openFullWidthBelow('${encodedPostUrl}', this, '${frameKey}')" class="watch-now-btn">
                             ${getUniformIcon('play')}
                             <span>WATCH NOW</span>
                         </button>
