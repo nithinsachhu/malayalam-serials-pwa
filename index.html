@@ -1238,11 +1238,11 @@
         /* Per-channel mobile frame crop & mask configuration */
         function getChannelFrameConfig(channelClass) {
             const configs = {
-                asianet:  { topOffset: -275, height: 410, maskHeight: 150 },
-                zee:      { topOffset: -275, height: 410, maskHeight: 150 },
-                surya:    { topOffset: -275, height: 410, maskHeight: 150 },
-                mazhavil: { topOffset: -275, height: 410, maskHeight: 150 },
-                bb8:      { topOffset: -255, height: 420, maskHeight: 165 },
+                asianet:  { topOffset: -300, height: 410, maskHeight: 150 },
+                zee:      { topOffset: -300, height: 410, maskHeight: 150 },
+                surya:    { topOffset: -300, height: 410, maskHeight: 150 },
+                mazhavil: { topOffset: -300, height: 410, maskHeight: 150 },
+                bb8:      { topOffset: -300, height: 420, maskHeight: 165 },
                 other:    { topOffset: -275, height: 410, maskHeight: 150 }
             };
             return configs[channelClass] || configs.other;
