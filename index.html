@@ -20,13 +20,11 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
     <style>
+        /* Hide "Open Directly" button in the viewer bar (change to inline-flex to show again) */
+        .open-directly-link {
+            display: none !important;
+        }
 
-
-  /* Hide the "Open Directly" button in the viewer bar (change to inline-flex to show again) */
-.open-directly-link {
-    display: none !important;
-}
-        
         /* Hide BB-8 icon so only text shows */
         #headerBb8Icon {
             display: none;
@@ -1310,12 +1308,12 @@
         /* Per-show / per-channel mobile frame crop & mask configuration */
         function getChannelFrameConfig(frameKey) {
             const configs = {
-                pavithram: { topOffset: -165, height: 400, maskHeight: 165 },
+                pavithram: { topOffset: -190, height: 400, maskHeight: 160 },
                 asianet:   { topOffset: -305, height: 265, maskHeight: 18 },
                 zee:       { topOffset: -305, height: 265, maskHeight: 18 },
                 surya:     { topOffset: -305, height: 265, maskHeight: 18 },
                 mazhavil:  { topOffset: -305, height: 265, maskHeight: 18 },
-                bb8:       { topOffset: -255, height: 400, maskHeight: 165 },
+                bb8:       { topOffset: -255, height: 420, maskHeight: 165 },
                 other:     { topOffset: -305, height: 265, maskHeight: 18 }
             };
             return configs[frameKey] || configs.other;
@@ -1464,7 +1462,7 @@
             updateTopBackButtonVisibility();
             viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-            viewerFallbackTimer = setTimeout(hideViewerLoader, 10000);
+            viewerFallbackTimer = setTimeout(hideViewerLoader, 3500);
         }
 
         function openEpisode(postId, pushHistory = true) {
