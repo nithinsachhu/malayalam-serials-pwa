@@ -644,18 +644,18 @@
             border: 0;
         }
 
-        /* Mobile-Friendly Full Video Frame + Bottom Telegram Mask */
+        /* Tighter Crop Around Video Box Only */
         .page-wrapper {
             position: relative;
-            height: 410px;
+            height: 265px;
             width: 100%;
             overflow: hidden;
-            background: var(--bg-dark);
+            background: #000;
         }
 
         .page-wrapper iframe {
             position: absolute;
-            top: -275px;
+            top: -305px;
             left: 0;
             width: 100%;
             height: 1850px;
@@ -667,7 +667,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            height: 150px;
+            height: 18px;
             background: var(--bg-dark);
             z-index: 10;
             pointer-events: auto;
@@ -703,13 +703,13 @@
                 font-size: 0.8rem;
             }
             .page-wrapper {
-                height: 460px !important;
+                height: 340px !important;
             }
             .page-wrapper iframe {
-                top: -285px !important;
+                top: -315px !important;
             }
             .comment-mask {
-                height: 150px !important;
+                height: 18px !important;
             }
         }
 
@@ -727,8 +727,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
-            padding: 14vh 1.5rem 2rem;
+            justify-content: center;
+            padding: 1.5rem;
             text-align: center;
             transition: opacity 0.22s ease;
         }
@@ -1235,15 +1235,15 @@
             });
         }
 
-        /* Per-channel mobile frame crop & mask configuration */
+        /* Tighter mobile frame crop focused on the video player box */
         function getChannelFrameConfig(channelClass) {
             const configs = {
-                asianet:  { topOffset: -300, height: 410, maskHeight: 175 },
-                zee:      { topOffset: -300, height: 410, maskHeight: 150 },
-                surya:    { topOffset: -300, height: 410, maskHeight: 150 },
-                mazhavil: { topOffset: -300, height: 410, maskHeight: 150 },
-                bb8:      { topOffset: -300, height: 420, maskHeight: 165 },
-                other:    { topOffset: -275, height: 410, maskHeight: 150 }
+                asianet:  { topOffset: -305, height: 265, maskHeight: 18 },
+                zee:      { topOffset: -305, height: 265, maskHeight: 18 },
+                surya:    { topOffset: -305, height: 265, maskHeight: 18 },
+                mazhavil: { topOffset: -305, height: 265, maskHeight: 18 },
+                bb8:      { topOffset: -255, height: 420, maskHeight: 165 },
+                other:    { topOffset: -305, height: 265, maskHeight: 18 }
             };
             return configs[channelClass] || configs.other;
         }
