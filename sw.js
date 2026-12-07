@@ -1,4 +1,4 @@
-const CACHE_NAME = 'serials-pwa-v3';
+const CACHE_NAME = 'serials-pwa-v8';
 const APP_SHELL = [
   './',
   './index.html',
@@ -31,6 +31,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   // Always fetch live serial and BB-8 feeds from the network
   if (
+    url.hostname.includes('showpm.club') ||
     url.hostname.includes('showpm.in') ||
     url.hostname.includes('blogspot.com') ||
     url.hostname.includes('kuthira.shop')
