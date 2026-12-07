@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>MAA</title>
+
+    <!-- PWA & Mobile Meta Tags -->
+    <meta name="theme-color" content="#f8fafc">
+    <meta name="description" content="മലയാളം സീരിയലുകൾ എളുപ്പത്തിൽ കാണാം">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="MAA">
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Embedded App Icon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231e293b'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='%2338bdf8' stroke-width='16'/%3E%3Cpolygon points='200,156 368,256 200,356' fill='%233b82f6'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231e293b'/%3E%3Cpolygon points='200,156 368,256 200,356' fill='%233b82f6'/%3E%3C/svg%3E">
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+
+        
+        /* Hide BB-8 icon so only text shows */
+        #headerBb8Icon {
+    display: none;
+}
+        
+        
+        :root {
+            --bg-dark: #f4f7fb;
+            --card-bg: #ffffff;
+            --card-hover: #f1f5f9;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #e11d48;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-subtle: rgba(15, 23, 42, 0.09);
+            --header-bg: rgba(255, 255, 255, 0.94);
+            --nav-bg: rgba(255, 255, 255, 0.98);
+            --viewer-bar-bg: rgba(241, 245, 249, 0.97);
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --bottom-nav-height: 68px;
+        }
+
+        body.dark-mode {
+            --bg-dark: #0b0f19;
+            --card-bg: #151c2c;
+            --card-hover: #1e293b;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent: #e11d48;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --header-bg: rgba(11, 15, 25, 0.95);
+            --nav-bg: rgba(15, 23, 42, 0.98);
+            --viewer-bar-bg: rgba(21, 28, 44, 0.97);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: calc(var(--bottom-nav-height) + 1rem + var(--safe-bottom));
+            overscroll-behavior-y: contain;
+            overflow-x: hidden;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .ui-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        /* Install Prompt Banner with Close Button */
+        .install-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            background: var(--card-bg);
+            border-bottom: 1px solid rgba(37, 99, 235, 0.25);
+            padding: calc(0.5rem + var(--safe-top)) 4% 0.5rem;
+        }
+
+        .install-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .install-banner-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .install-cta-btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 99px;
+            padding: 0.4rem 0.85rem;
+            min-height: 34px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .install-close-btn {
+            background: rgba(100, 116, 139, 0.16);
+            color: var(--text-muted);
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.65rem 4%;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        body.no-banner header {
+            padding-top: calc(0.65rem + var(--safe-top));
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            gap: 0.5rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #0284c7, #4f46e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            cursor: pointer;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        body.dark-mode .logo {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .bb8-top-btn {
+            min-height: 36px;
+            padding: 0.35rem 0.7rem;
+            border-radius: 99px;
+            background: rgba(13, 148, 136, 0.12);
+            color: #0f766e;
+            border: 1px solid rgba(13, 148, 136, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        body.dark-mode .bb8-top-btn {
+            background: rgba(20, 184, 166, 0.15);
+            color: #2dd4bf;
+            border-color: rgba(45, 212, 191, 0.35);
+        }
+
+        .bb8-top-btn.active {
+            background: #0d9488;
+            color: #ffffff;
+            border-color: #0d9488;
+        }
+
+        body.dark-mode .bb8-top-btn.active {
+            background: #14b8a6;
+            color: #042f2e;
+            border-color: #14b8a6;
+        }
+
+        .icon-circle-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+        }
+
+        .icon-circle-btn.active {
+            background: rgba(37, 99, 235, 0.14);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            display: none;
+            animation: slideDown 0.18s ease;
+        }
+
+        .search-box.open {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .search-box input {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.55rem 2.5rem 0.55rem 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+        }
+
+        .search-box .search-leading-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(100, 116, 139, 0.18);
+            border: none;
+            color: var(--text-main);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Bottom Navigation Bar (5 channel tabs) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 150;
+            background: var(--nav-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border-subtle);
+            padding: 0 0 var(--safe-bottom) 0;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        body.dark-mode .bottom-nav {
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .nav-item {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            color: var(--text-muted);
+            min-height: 58px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.22rem;
+            cursor: pointer;
+            padding: 0.35rem 0.15rem;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .nav-item .nav-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            line-height: 1.15;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .nav-item.active {
+            background-color: rgba(37, 99, 235, 0.14);
+            color: var(--primary);
+        }
+
+        body.dark-mode .nav-item.active {
+            background-color: rgba(59, 130, 246, 0.24);
+            color: #93c5fd;
+        }
+
+        .container {
+            padding: 0.8rem 4% 1.25rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.9rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 1rem;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s ease, background 0.2s ease;
+            cursor: pointer;
+        }
+
+        body.dark-mode .card {
+            box-shadow: none;
+        }
+
+        .card:active {
+            transform: scale(0.985);
+            background: var(--card-hover);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.55rem;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .badge.asianet { background: rgba(202, 138, 4, 0.14); color: #a16207; }
+        .badge.zee { background: rgba(147, 51, 234, 0.14); color: #7e22ce; }
+        .badge.surya { background: rgba(234, 88, 12, 0.14); color: #c2410c; }
+        .badge.mazhavil { background: rgba(219, 39, 119, 0.14); color: #be185d; }
+        .badge.bb8 { background: rgba(13, 148, 136, 0.14); color: #0f766e; }
+        .badge.other { background: rgba(37, 99, 235, 0.14); color: #1d4ed8; }
+
+        body.dark-mode .badge.asianet { background: rgba(234, 179, 8, 0.16); color: #facc15; }
+        body.dark-mode .badge.zee { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
+        body.dark-mode .badge.surya { background: rgba(249, 115, 22, 0.16); color: #fb923c; }
+        body.dark-mode .badge.mazhavil { background: rgba(236, 72, 153, 0.16); color: #f472b6; }
+        body.dark-mode .badge.bb8 { background: rgba(20, 184, 166, 0.16); color: #2dd4bf; }
+        body.dark-mode .badge.other { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+
+        .date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.45;
+            margin-bottom: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .watch-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(37, 99, 235, 0.11);
+            color: var(--primary);
+            min-height: 44px;
+            padding: 0.6rem 0.9rem;
+            border-radius: 11px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        body.dark-mode .watch-btn {
+            background: rgba(59, 130, 246, 0.16);
+            color: #60a5fa;
+        }
+
+        /* Compact Detail View */
+        #detailView {
+            display: none;
+            width: 100%;
+            margin: 0.5rem auto 0;
+            animation: fadeIn 0.18s ease;
+        }
+
+        .detail-top-area {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 3.5%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            min-height: 38px;
+            padding: 0.4rem 0.95rem;
+            border-radius: 99px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 0.55rem;
+        }
+
+        .back-btn.hidden-when-watching {
+            display: none;
+        }
+
+        .detail-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 0.85rem 0.95rem;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        body.dark-mode .detail-card {
+            box-shadow: none;
+        }
+
+        .detail-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin: 0.4rem 0 0.7rem;
+            line-height: 1.38;
+        }
+
+        .episode-links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        /* Full-width WATCH NOW Button Row */
+        .watch-row {
+            display: flex;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        .watch-now-btn {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            min-height: 46px;
+            padding: 0.65rem 1rem;
+            border-radius: 12px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+            transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+        }
+
+        .watch-now-btn:active {
+            transform: scale(0.985);
+        }
+
+        .watch-now-btn.watching {
+            background: linear-gradient(135deg, #059669, #10b981);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32);
+        }
+
+        /* Single-Scroll Full Width Viewer Below Card */
+        .fullwidth-viewer {
+            display: none;
+            width: 100%;
+            margin-top: 0.65rem;
+            background: var(--bg-dark);
+            border-top: 1px solid var(--border-subtle);
+            animation: fadeIn 0.18s ease;
+        }
+
+        .fullwidth-viewer.open {
+            display: block;
+        }
+
+        /* Non-overlapping Viewer Header Bar */
+        .fullwidth-bar {
+            position: relative;
+            z-index: 40;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.55rem 3.5%;
+            background: var(--viewer-bar-bg);
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        body.dark-mode .fullwidth-bar {
+            color: #60a5fa;
+        }
+
+        .quick-back-btn {
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 99px;
+            padding: 0.25rem 0.7rem;
+            min-height: 32px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            cursor: pointer;
+        }
+
+        body.dark-mode .quick-back-btn {
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
+            border-color: rgba(59, 130, 246, 0.35);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            min-height: 320px;
+            width: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Mobile-Friendly Full Video Frame + Bottom Comment Mask */
+        .page-wrapper {
+            position: relative;
+            height: 490px;
+            width: 100%;
+            overflow: hidden;
+            background: var(--bg-dark);
+        }
+
+        .page-wrapper iframe {
+            position: absolute;
+            top: -165px;
+            left: 0;
+            width: 100%;
+            height: 1850px;
+            border: 0;
+        }
+
+        .comment-mask {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 165px;
+            background: var(--bg-dark);
+            z-index: 10;
+            pointer-events: auto;
+        }
+
+        @media (min-width: 640px) {
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.8rem 5%;
+            }
+            .header-top {
+                width: auto;
+                gap: 1rem;
+            }
+            .search-box {
+                max-width: 360px;
+            }
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+                gap: 1.2rem;
+            }
+            .bottom-nav {
+                max-width: 680px;
+                left: 50%;
+                transform: translateX(-50%);
+                border-left: 1px solid var(--border-subtle);
+                border-right: 1px solid var(--border-subtle);
+                border-radius: 0;
+            }
+            .nav-item .nav-label {
+                font-size: 0.8rem;
+            }
+            .page-wrapper {
+                height: 640px !important;
+            }
+            .page-wrapper iframe {
+                top: -195px !important;
+            }
+            .comment-mask {
+                height: 180px !important;
+            }
+        }
+
+        /* Viewer loading backdrop + visible text near top of mobile viewport */
+        .viewer-loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 15;
+            background: rgba(244, 247, 251, 0.96);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 14vh 1.5rem 2rem;
+            text-align: center;
+            transition: opacity 0.22s ease;
+        }
+
+        body.dark-mode .viewer-loading-overlay {
+            background: rgba(11, 15, 25, 0.94);
+        }
+
+        .viewer-loading-overlay.hidden {
+            display: none;
+        }
+
+        .viewer-loading-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .viewer-loading-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .viewer-loading-subtext {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .status-msg {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .loader {
+            width: 36px;
+            height: 36px;
+            border: 4px solid rgba(100, 116, 139, 0.18);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 0.75rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="no-banner">
+
+    <!-- Install Popup / Banner with Close Button -->
+    <div id="installBanner" class="install-banner" role="region" aria-label="Install App">
+        <div class="install-banner-left">
+            <span id="installBannerIcon"></span>
+            <span>ഹോം സ്ക്രീനിൽ ആപ്പ് ചേർക്കാം</span>
+        </div>
+        <div class="install-banner-actions">
+            <button type="button" class="install-cta-btn" onclick="installApp()">ഇൻസ്റ്റാൾ</button>
+            <button type="button" class="install-close-btn" onclick="dismissInstallBanner()" aria-label="Close install prompt">
+                <span id="closeIconSlot"></span>
+            </button>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-top">
+            <div class="logo" onclick="goHome()">MAA</div>
+            <div class="header-right">
+                <button type="button" id="bb8TopBtn" class="bb8-top-btn" onclick="setCategory('BB-8', this)" aria-pressed="false">
+                    <span id="headerBb8Icon"></span>
+                    <span>BIGG BOSS 8</span>
+                </button>
+                <button type="button" id="themeToggleBtn" class="icon-circle-btn" onclick="toggleTheme()" aria-label="Toggle dark or light theme" title="Theme">
+                    <span id="themeIconSlot"></span>
+                </button>
+                <button type="button" id="searchToggleBtn" class="icon-circle-btn" onclick="toggleSearch()" aria-label="Search serials" aria-expanded="false">
+                    <span id="headerSearchIcon"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="search-box" id="searchContainer">
+            <span class="search-leading-icon" id="inputSearchIcon"></span>
+            <input type="search" id="searchInput" placeholder="സീരിയൽ തിരയുക (Search)..." oninput="handleSearchInput()">
+            <button type="button" id="clearSearchBtn" class="clear-search" onclick="clearSearch()" aria-label="Clear search">
+                <span id="clearIconSlot"></span>
+            </button>
+        </div>
+    </header>
+
+    <div id="homeView">
+        <div class="container">
+            <div id="status" class="status-msg">
+                <div class="loader"></div>
+                എപ്പിസോഡുകൾ ലോഡ് ചെയ്യുന്നു...
+            </div>
+            <div class="grid" id="postsGrid"></div>
+        </div>
+    </div>
+
+    <div id="detailView">
+        <div class="detail-top-area">
+            <button type="button" id="topBackBtn" class="back-btn" onclick="goHome()">
+                <span id="backBtnIcon"></span>
+                Back
+            </button>
+
+            <div class="detail-card" id="detailContent"></div>
+        </div>
+
+        <!-- Edge-to-Edge Single-Scroll Viewer Below Card -->
+        <div id="fullWidthViewer" class="fullwidth-viewer"></div>
+    </div>
+
+    <!-- Bottom Navigation Bar (5 channel tabs) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Channel Menu">
+        <button type="button" class="nav-item active" data-cat="ALL" onclick="setCategory('ALL', this)">
+            <span id="nav-icon-all"></span>
+            <span class="nav-label">All</span>
+        </button>
+        <button type="button" class="nav-item" data-cat="Asianet" onclick="setCategory('Asianet', this)">
+            <span id="nav-icon-asianet"></span>
+            <span class="nav-label">Asianet</span>
+        </button>
+        <button type="button" class="nav-item" data-cat="Zee Keralam" onclick="setCategory('Zee Keralam', this)">
+            <span id="nav-icon-zee"></span>
+            <span class="nav-label">Zee</span>
+        </button>
+        <button type="button" class="nav-item" data-cat="surya" onclick="setCategory('surya', this)">
+            <span id="nav-icon-surya"></span>
+            <span class="nav-label">Surya</span>
+        </button>
+        <button type="button" class="nav-item" data-cat="Mazhavil" onclick="setCategory('Mazhavil', this)">
+            <span id="nav-icon-mazhavil"></span>
+            <span class="nav-label">Mazhavil</span>
+        </button>
+    </nav>
+
+    <script>
+        function getUniformIcon(type) {
+            if (type === 'search') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>`;
+            }
+            if (type === 'close') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg>`;
+            }
+            if (type === 'download') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 20h16"></path></svg>`;
+            }
+            if (type === 'back') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>`;
+            }
+            if (type === 'play') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
+            }
+            if (type === 'check') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`;
+            }
+            if (type === 'sun') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>`;
+            }
+            if (type === 'moon') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+            }
+            if (type === 'other') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path></svg>`;
+            }
+            if (type === 'asianet') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 4 21 20 3 20"></polygon></svg>`;
+            }
+            if (type === 'zee') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14L5 19h14"></path></svg>`;
+            }
+            if (type === 'surya') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>`;
+            }
+            if (type === 'mazhavil') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17a9 9 0 0 1 18 0"></path><path d="M7 17a5 5 0 0 1 10 0"></path></svg>`;
+            }
+            if (type === 'bb8') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>`;
+            }
+            return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polygon points="10 9 15 12 10 15"></polygon></svg>`;
+        }
+
+        function applyTheme(isDark) {
+            document.body.classList.toggle('dark-mode', isDark);
+            const themeIcon = document.getElementById('themeIconSlot');
+            if (themeIcon) {
+                themeIcon.innerHTML = getUniformIcon(isDark ? 'sun' : 'moon');
+            }
+            const themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) {
+                themeMeta.setAttribute('content', isDark ? '#0b0f19' : '#f8fafc');
+            }
+        }
+
+        function toggleTheme() {
+            const nextDark = !document.body.classList.contains('dark-mode');
+            try {
+                localStorage.setItem('maaThemeMode', nextDark ? 'dark' : 'light');
+            } catch (e) {}
+            applyTheme(nextDark);
+        }
+
+        function initStaticIcons() {
+            let savedDark = false;
+            try {
+                savedDark = localStorage.getItem('maaThemeMode') === 'dark';
+            } catch (e) {}
+            applyTheme(savedDark);
+
+            document.getElementById('installBannerIcon').innerHTML = getUniformIcon('download');
+            document.getElementById('closeIconSlot').innerHTML = getUniformIcon('close');
+            document.getElementById('headerBb8Icon').innerHTML = getUniformIcon('bb8');
+            document.getElementById('headerSearchIcon').innerHTML = getUniformIcon('search');
+            document.getElementById('inputSearchIcon').innerHTML = getUniformIcon('search');
+            document.getElementById('clearIconSlot').innerHTML = getUniformIcon('close');
+            document.getElementById('backBtnIcon').innerHTML = getUniformIcon('back');
+
+            const navMap = {
+                'nav-icon-all': 'other',
+                'nav-icon-asianet': 'asianet',
+                'nav-icon-zee': 'zee',
+                'nav-icon-surya': 'surya',
+                'nav-icon-mazhavil': 'mazhavil'
+            };
+            Object.entries(navMap).forEach(([id, iconType]) => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = getUniformIcon(iconType);
+            });
+        }
+        initStaticIcons();
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+
+        let deferredPrompt;
+        const installBanner = document.getElementById('installBanner');
+
+        function setBannerState(show) {
+            installBanner.style.display = show ? 'flex' : 'none';
+            document.body.classList.toggle('no-banner', !show);
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if (!sessionStorage.getItem('installBannerDismissed')) {
+                setBannerState(true);
+            }
+        });
+
+        function dismissInstallBanner() {
+            sessionStorage.setItem('installBannerDismissed', '1');
+            setBannerState(false);
+        }
+
+        async function installApp() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                setBannerState(false);
+            }
+            deferredPrompt = null;
+        }
+
+        function toggleSearch() {
+            const box = document.getElementById('searchContainer');
+            const btn = document.getElementById('searchToggleBtn');
+            const input = document.getElementById('searchInput');
+            const isOpen = box.classList.toggle('open');
+            btn.classList.toggle('active', isOpen);
+            btn.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) {
+                input.focus();
+            }
+        }
+
+        function cleanFullShowTitle(rawTitle) {
+            return (rawTitle || '')
+                .replace(/\|.*$/, '')
+                .replace(/👉/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function getSerialNameOnly(rawTitle) {
+            let name = cleanFullShowTitle(rawTitle);
+
+            name = name.replace(/\b\d{1,2}[\s./-]+\d{1,2}[\s./-]+\d{2,4}\b.*$/i, '');
+            name = name.replace(/\b\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s,.-]*\d{0,4}.*$/i, '');
+            name = name.replace(/\b(20\d{2}|19\d{2})\b.*$/i, '');
+            name = name.replace(/\b(episodes?|ep\.?|എപ്പിസോഡ്|എപ്പിസോഡുകൾ)\b.*$/i, '');
+            name = name.replace(/[\s\-–—:|,./]+$/g, '').trim();
+
+            return name || cleanFullShowTitle(rawTitle);
+        }
+
+        function getCardTitleForView(rawTitle, channelClass) {
+            if (currentCategory === 'BB-8' || channelClass === 'bb8') {
+                return cleanFullShowTitle(rawTitle);
+            }
+            return getSerialNameOnly(rawTitle);
+        }
+
+        let allPosts = [];
+        let currentCategory = 'ALL';
+        let nextPostId = 0;
+        let mainFeedDone = false;
+        let mmtvFeedDone = false;
+        let bb8FeedDone = false;
+        let viewerFallbackTimer = null;
+
+        function parseFeedEntries(entries, defaultChannelName, defaultChannelClass) {
+            if (!entries || !Array.isArray(entries)) return [];
+            return entries.map(entry => {
+                const title = entry.title ? entry.title.$t : '';
+                const linkObj = entry.link ? entry.link.find(l => l.rel === 'alternate') : null;
+                const url = linkObj ? linkObj.href : '#';
+                const categories = entry.category ? entry.category.map(c => c.term) : [];
+                const rawHtml = entry.content ? entry.content.$t : (entry.summary ? entry.summary.$t : '');
+
+                const pubDate = new Date(entry.published.$t);
+                const formattedDate = pubDate.toLocaleDateString('en-IN', {
+                    day: '2-digit', month: 'short', year: 'numeric'
+                });
+
+                return {
+                    id: nextPostId++,
+                    title,
+                    url,
+                    categories,
+                    formattedDate,
+                    rawHtml,
+                    defaultChannelName: defaultChannelName || null,
+                    defaultChannelClass: defaultChannelClass || null
+                };
+            });
+        }
+
+        function updatePostsView() {
+            const statusEl = document.getElementById('status');
+            if (allPosts.length > 0) {
+                statusEl.style.display = 'none';
+                filterPosts();
+            } else if (mainFeedDone && mmtvFeedDone && bb8FeedDone) {
+                statusEl.innerHTML = 'ഡാറ്റ ലഭ്യമല്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച ശേഷം വീണ്ടും ശ്രമിക്കുക.';
+            }
+        }
+
+        window.handleBb8Feed = function(json) {
+            bb8FeedDone = true;
+            const bb8Entries = parseFeedEntries(
+                json && json.feed ? json.feed.entry : [],
+                'BB-8',
+                'bb8'
+            );
+            const seenUrls = new Set(allPosts.map(p => p.url));
+            const fresh = bb8Entries.filter(p => !seenUrls.has(p.url));
+            allPosts = allPosts.concat(fresh);
+            updatePostsView();
+        };
+
+        window.handleMmtvFeed = function(json) {
+            mmtvFeedDone = true;
+            const mmtvEntries = parseFeedEntries(
+                json && json.feed ? json.feed.entry : [],
+                'Mazhavil',
+                'mazhavil'
+            );
+            const seenUrls = new Set(allPosts.map(p => p.url));
+            const fresh = mmtvEntries.filter(p => !seenUrls.has(p.url));
+            allPosts = allPosts.concat(fresh);
+            updatePostsView();
+        };
+
+        function loadExtraFeeds() {
+            const mmtvScript = document.createElement('script');
+            mmtvScript.src = 'https://showdadyhome.blogspot.com/feeds/posts/default/-/mmtv?alt=json-in-script&max-results=60&callback=handleMmtvFeed';
+            mmtvScript.onerror = function() {
+                mmtvFeedDone = true;
+                updatePostsView();
+            };
+            document.body.appendChild(mmtvScript);
+
+            const bb8Script = document.createElement('script');
+            bb8Script.src = 'https://www.kuthira.shop/feeds/posts/default/-/bb08?alt=json-in-script&max-results=60&callback=handleBb8Feed';
+            bb8Script.onerror = function() {
+                bb8FeedDone = true;
+                updatePostsView();
+            };
+            document.body.appendChild(bb8Script);
+        }
+
+        window.handleFeed = function(json) {
+            mainFeedDone = true;
+            const mainEntries = parseFeedEntries(
+                json && json.feed ? json.feed.entry : [],
+                null,
+                null
+            );
+            const seenUrls = new Set(allPosts.map(p => p.url));
+            allPosts = mainEntries.concat(allPosts.filter(p => !seenUrls.has(p.url)));
+            updatePostsView();
+            loadExtraFeeds();
+        };
+
+        function getChannelInfo(categories, title, postObj) {
+            if (postObj && postObj.defaultChannelName && postObj.defaultChannelClass) {
+                return { name: postObj.defaultChannelName, class: postObj.defaultChannelClass };
+            }
+            const text = (categories.join(' ') + ' ' + title).toLowerCase();
+            if (text.includes('bb08') || text.includes('bb-8') || text.includes('bb8') || text.includes('bigg boss')) {
+                return { name: 'BB-8', class: 'bb8' };
+            }
+            if (text.includes('asianet')) return { name: 'Asianet', class: 'asianet' };
+            if (text.includes('zee')) return { name: 'Zee Keralam', class: 'zee' };
+            if (text.includes('surya')) return { name: 'Surya TV', class: 'surya' };
+            if (text.includes('mazhavil') || text.includes('mmtv') || text.includes('manorama') || text.includes('മഴവിൽ') || text.includes('മനോരമ')) {
+                return { name: 'Mazhavil', class: 'mazhavil' };
+            }
+            return { name: 'Serial', class: 'other' };
+        }
+
+        function renderPosts(posts) {
+            const grid = document.getElementById('postsGrid');
+            grid.innerHTML = '';
+
+            if (posts.length === 0) {
+                grid.innerHTML = '<div class="status-msg" style="grid-column: 1/-1;">തിരയുന്ന സീരിയൽ കണ്ടെത്താനായില്ല.</div>';
+                return;
+            }
+
+            posts.forEach(post => {
+                const channel = getChannelInfo(post.categories, post.title, post);
+                const displayTitle = getCardTitleForView(post.title, channel.class);
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => openEpisode(post.id, true);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="card-header">
+                            <span class="badge ${channel.class}">${getUniformIcon(channel.class)}${channel.name}</span>
+                            <span class="date">${post.formattedDate}</span>
+                        </div>
+                        <div class="title">${displayTitle}</div>
+                    </div>
+                    <div class="watch-btn">
+                        ${getUniformIcon('play')}
+                        എപ്പിസോഡ് കാണുക
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /* Per-channel mobile frame crop & mask configuration */
+        function getChannelFrameConfig(channelClass) {
+            const configs = {
+                asianet:  { topOffset: -190, height: 400, maskHeight: 160 },
+                zee:      { topOffset: -170, height: 390, maskHeight: 160 },
+                surya:    { topOffset: -170, height: 390, maskHeight: 160 },
+                mazhavil: { topOffset: -100, height: 400, maskHeight: 165 },
+                bb8:      { topOffset: -255, height: 400, maskHeight: 165 },
+                other:    { topOffset: -165, height: 800, maskHeight: 165 }
+            };
+            return configs[channelClass] || configs.other;
+        }
+
+        function getCleanVideoEmbedUrl(rawUrl) {
+            try {
+                const u = new URL(rawUrl);
+                const host = u.hostname.toLowerCase();
+
+                if (host.includes('youtube.com') && u.searchParams.get('v')) {
+                    return `https://www.youtube.com/embed/${u.searchParams.get('v')}?autoplay=1`;
+                }
+                if (host.includes('youtu.be')) {
+                    const id = u.pathname.replace('/', '').split('?')[0];
+                    if (id) return `https://www.youtube.com/embed/${id}?autoplay=1`;
+                }
+                if (host.includes('dailymotion.com') || host.includes('dai.ly')) {
+                    const match = rawUrl.match(/(?:video\/|dai\.ly\/)([a-zA-Z0-9]+)/);
+                    if (match && match[1]) {
+                        return `https://www.dailymotion.com/embed/video/${match[1]}?autoplay=1`;
+                    }
+                }
+                if (host.includes('ok.ru')) {
+                    const match = rawUrl.match(/video\/(\d+)/);
+                    if (match && match[1]) {
+                        return `https://ok.ru/videoembed/${match[1]}`;
+                    }
+                }
+                if (host.includes('drive.google.com')) {
+                    const match = rawUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                    if (match && match[1]) {
+                        return `https://drive.google.com/file/d/${match[1]}/preview`;
+                    }
+                }
+                if (u.pathname.includes('/embed') || u.pathname.includes('/player') || u.pathname.includes('/e/')) {
+                    return rawUrl;
+                }
+
+                return null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function updateTopBackButtonVisibility() {
+            const topBackBtn = document.getElementById('topBackBtn');
+            const overlay = document.getElementById('viewerLoadingOverlay');
+            const activeGreenBtn = document.querySelector('.watch-now-btn.watching');
+            const isFrameLoaded = !overlay || overlay.classList.contains('hidden');
+
+            if (!topBackBtn) return;
+            if (activeGreenBtn && isFrameLoaded) {
+                topBackBtn.classList.add('hidden-when-watching');
+            } else {
+                topBackBtn.classList.remove('hidden-when-watching');
+            }
+        }
+
+        function hideViewerLoader() {
+            if (viewerFallbackTimer) {
+                clearTimeout(viewerFallbackTimer);
+                viewerFallbackTimer = null;
+            }
+            const overlay = document.getElementById('viewerLoadingOverlay');
+            if (overlay) {
+                overlay.classList.add('hidden');
+            }
+            updateTopBackButtonVisibility();
+        }
+
+        function closeFullWidthViewer() {
+            if (viewerFallbackTimer) {
+                clearTimeout(viewerFallbackTimer);
+                viewerFallbackTimer = null;
+            }
+            const viewer = document.getElementById('fullWidthViewer');
+            viewer.classList.remove('open');
+            viewer.innerHTML = '';
+            updateTopBackButtonVisibility();
+        }
+
+        function markActiveWatchButton(clickedBtn) {
+            document.querySelectorAll('.watch-now-btn').forEach(btn => {
+                btn.classList.remove('watching');
+                const idleLabel = btn.getAttribute('data-idle-label') || 'WATCH NOW';
+                btn.innerHTML = `${getUniformIcon('play')}<span>${idleLabel}</span>`;
+            });
+
+            if (clickedBtn) {
+                clickedBtn.classList.add('watching');
+                const watchingLabel = clickedBtn.getAttribute('data-watching-label') || 'WATCHING NOW';
+                clickedBtn.innerHTML = `${getUniformIcon('check')}<span>${watchingLabel}</span>`;
+            }
+            updateTopBackButtonVisibility();
+        }
+
+        function openFullWidthBelow(rawUrl, clickedBtn, channelClass = 'other') {
+            const safeUrl = decodeURIComponent(rawUrl);
+            const viewer = document.getElementById('fullWidthViewer');
+
+            if (clickedBtn) {
+                markActiveWatchButton(clickedBtn);
+            }
+
+            if (viewerFallbackTimer) {
+                clearTimeout(viewerFallbackTimer);
+            }
+
+            const embedUrl = getCleanVideoEmbedUrl(safeUrl);
+            const targetSrc = embedUrl || safeUrl;
+            const wrapperClass = embedUrl ? 'video-wrapper' : 'page-wrapper';
+            const cfg = getChannelFrameConfig(channelClass);
+
+            const commentMaskHtml = embedUrl
+                ? ''
+                : `<div class="comment-mask" style="height:${cfg.maskHeight}px;"></div>`;
+
+            const wrapperStyle = embedUrl ? '' : `style="height:${cfg.height}px;"`;
+            const iframeStyle = embedUrl ? '' : `style="top:${cfg.topOffset}px;"`;
+
+            viewer.innerHTML = `
+                <div class="fullwidth-bar">
+                    <button type="button" class="quick-back-btn" onclick="goHome()">
+                        ${getUniformIcon('back')}
+                        Back
+                    </button>
+                    <span>WATCH IT</span>
+                </div>
+                <div class="${wrapperClass}" ${wrapperStyle}>
+                    <div id="viewerLoadingOverlay" class="viewer-loading-overlay" role="status" aria-live="polite">
+                        <div class="viewer-loading-content">
+                            <div class="loader" style="margin:0;"></div>
+                            <div class="viewer-loading-text">വീഡിയോ ലോഡ് ചെയ്യുന്നു...</div>
+                            <div class="viewer-loading-subtext">ദയവായി അല്പസമയം കാത്തിരിക്കുക</div>
+                        </div>
+                    </div>
+                    ${commentMaskHtml}
+                    <iframe src="${targetSrc}" ${iframeStyle} scrolling="no" onload="hideViewerLoader()" allowfullscreen allow="autoplay; fullscreen"></iframe>
+                </div>
+            `;
+            viewer.classList.add('open');
+            updateTopBackButtonVisibility();
+            viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            viewerFallbackTimer = setTimeout(hideViewerLoader, 10000);
+        }
+
+        function openEpisode(postId, pushHistory = true) {
+            const post = allPosts.find(p => p.id === postId);
+            if (!post) return;
+
+            if (pushHistory) {
+                history.pushState({ view: 'detail', postId }, '', `#episode-${postId}`);
+            }
+
+            closeFullWidthViewer();
+
+            const channel = getChannelInfo(post.categories, post.title, post);
+            const cleanTitle = cleanFullShowTitle(post.title);
+
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(post.rawHtml, 'text/html');
+
+            const iframes = Array.from(doc.querySelectorAll('iframe'));
+            let embeddedTopHtml = '';
+            iframes.forEach(iframe => {
+                if (iframe.src) {
+                    embeddedTopHtml += `<div class="video-wrapper" style="margin-bottom:0.75rem;border-radius:10px;"><iframe src="${iframe.src}" allowfullscreen allow="autoplay; fullscreen"></iframe></div>`;
+                }
+            });
+
+            const anchors = Array.from(doc.querySelectorAll('a'));
+            let extractedLinks = [];
+            anchors.forEach(a => {
+                const href = a.href;
+                if (href && href.startsWith('http') && !href.includes('blogger.com/share')) {
+                    extractedLinks.push({ href });
+                }
+            });
+
+            let linksHtml = '';
+            if (extractedLinks.length > 0) {
+                const isMultiple = extractedLinks.length > 1;
+                linksHtml = `<div class="episode-links-grid">`;
+                extractedLinks.forEach((link, idx) => {
+                    const encodedHref = encodeURIComponent(link.href);
+                    const num = idx + 1;
+                    const idleLabel = isMultiple ? `WATCH NOW ${num}` : 'WATCH NOW';
+                    const watchingLabel = isMultiple ? `WATCHING NOW ${num}` : 'WATCHING NOW';
+                    linksHtml += `
+                        <div class="watch-row">
+                            <button type="button" data-idle-label="${idleLabel}" data-watching-label="${watchingLabel}" onclick="openFullWidthBelow('${encodedHref}', this, '${channel.class}')" class="watch-now-btn">
+                                ${getUniformIcon('play')}
+                                <span>${idleLabel}</span>
+                            </button>
+                        </div>
+                    `;
+                });
+                linksHtml += `</div>`;
+            } else if (post.url && post.url !== '#') {
+                const encodedPostUrl = encodeURIComponent(post.url);
+                linksHtml = `
+                    <div class="watch-row">
+                        <button type="button" data-idle-label="WATCH NOW" data-watching-label="WATCHING NOW" onclick="openFullWidthBelow('${encodedPostUrl}', this, '${channel.class}')" class="watch-now-btn">
+                            ${getUniformIcon('play')}
+                            <span>WATCH NOW</span>
+                        </button>
+                    </div>
+                `;
+            }
+
+            document.getElementById('detailContent').innerHTML = `
+                <div class="card-header">
+                    <span class="badge ${channel.class}">${getUniformIcon(channel.class)}${channel.name}</span>
+                    <span class="date">${post.formattedDate}</span>
+                </div>
+                <h1 class="detail-title">${cleanTitle}</h1>
+                ${embeddedTopHtml}
+                ${linksHtml}
+            `;
+
+            document.getElementById('homeView').style.display = 'none';
+            document.getElementById('searchContainer').classList.remove('open');
+            document.getElementById('searchToggleBtn').classList.remove('active');
+            document.getElementById('detailView').style.display = 'block';
+            updateTopBackButtonVisibility();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showHomeUI() {
+            closeFullWidthViewer();
+            document.getElementById('detailView').style.display = 'none';
+            document.getElementById('homeView').style.display = 'block';
+        }
+
+        function goHome() {
+            if (window.location.hash.startsWith('#episode-')) {
+                history.back();
+            } else {
+                showHomeUI();
+            }
+        }
+
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.view === 'detail') {
+                openEpisode(event.state.postId, false);
+            } else {
+                showHomeUI();
+            }
+        });
+
+        function handleSearchInput() {
+            const input = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            clearBtn.style.display = input.value.length > 0 ? 'flex' : 'none';
+            filterPosts();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            document.getElementById('clearSearchBtn').style.display = 'none';
+            filterPosts();
+        }
+
+        function setCategory(cat, btnElement) {
+            currentCategory = cat;
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+            const bb8Btn = document.getElementById('bb8TopBtn');
+
+            if (cat === 'BB-8') {
+                if (bb8Btn) {
+                    bb8Btn.classList.add('active');
+                    bb8Btn.setAttribute('aria-pressed', 'true');
+                }
+            } else {
+                if (bb8Btn) {
+                    bb8Btn.classList.remove('active');
+                    bb8Btn.setAttribute('aria-pressed', 'false');
+                }
+                if (btnElement && btnElement.classList.contains('nav-item')) {
+                    btnElement.classList.add('active');
+                }
+            }
+
+            if (document.getElementById('detailView').style.display === 'block') {
+                showHomeUI();
+            }
+            filterPosts();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterPosts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+
+            const filtered = allPosts.filter(post => {
+                const matchesSearch = post.title.toLowerCase().includes(query);
+                const combinedText = (post.categories.join(' ') + ' ' + post.title).toLowerCase();
+                let matchesCat = currentCategory === 'ALL';
+
+                if (!matchesCat) {
+                    if (currentCategory.toLowerCase() === 'mazhavil') {
+                        matchesCat = post.defaultChannelClass === 'mazhavil' ||
+                                     combinedText.includes('mazhavil') ||
+                                     combinedText.includes('mmtv') ||
+                                     combinedText.includes('manorama') ||
+                                     combinedText.includes('മഴവിൽ') ||
+                                     combinedText.includes('മനോരമ');
+                    } else if (currentCategory.toLowerCase() === 'bb-8') {
+                        matchesCat = post.defaultChannelClass === 'bb8' ||
+                                     combinedText.includes('bb08') ||
+                                     combinedText.includes('bb-8') ||
+                                     combinedText.includes('bb8') ||
+                                     combinedText.includes('bigg boss');
+                    } else {
+                        matchesCat = combinedText.includes(currentCategory.toLowerCase());
+                    }
+                }
+
+                return matchesSearch && matchesCat;
+            });
+
+            renderPosts(filtered);
+        }
+
+        const script = document.createElement('script');
+        script.src = 'https://www.showpm.in/feeds/posts/default?alt=json-in-script&max-results=60&callback=handleFeed';
+        script.onerror = function() {
+            mainFeedDone = true;
+            loadExtraFeeds();
+        };
+        document.body.appendChild(script);
+    </script>
+</body>
+</html>
