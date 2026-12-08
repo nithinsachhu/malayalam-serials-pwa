@@ -695,7 +695,15 @@
             pointer-events: auto;
         }
 
-        /* YouTube-Style Anonymous Comment Section */
+        /* YouTube-Style Anonymous Comment Section (Hidden until video loads) */
+        #commentsContainer {
+            display: none;
+        }
+
+        #commentsContainer.ready {
+            display: block;
+        }
+
         .comments-section {
             max-width: 390px;
             margin: 0.85rem auto 1.5rem;
@@ -733,24 +741,19 @@
             border-bottom: 1px solid var(--border-subtle);
         }
 
-        .comment-name-input,
         .comment-text-input {
             width: 100%;
             border: 1px solid var(--border-subtle);
             background: var(--bg-dark);
             color: var(--text-main);
             border-radius: 10px;
-            padding: 0.5rem 0.7rem;
+            padding: 0.55rem 0.7rem;
             font-size: 14px;
             outline: none;
-        }
-
-        .comment-text-input {
             resize: vertical;
             min-height: 62px;
         }
 
-        .comment-name-input:focus,
         .comment-text-input:focus {
             border-color: var(--primary);
         }
@@ -1074,7 +1077,7 @@
         <!-- Fixed Mobile-Only Frame Viewer Below Card -->
         <div id="fullWidthViewer" class="fullwidth-viewer"></div>
 
-        <!-- Anonymous YouTube-Style Comments -->
+        <!-- Anonymous YouTube-Style Comments (Shown after video loads) -->
         <div id="commentsContainer"></div>
     </div>
 
@@ -1109,10 +1112,11 @@
             bb8FeedHost: 'https://www.kuthira.shop'
         };
 
-        const FIREBASE_DB_URL = 'https://maa-malayalam-default-rtdb.firebaseio.com/';
+        const FIREBASE_DB_URL = 'https://maa-malayalam-default-rtdb.firebaseio.com';
 
         let activeFeedConfig = { ...DEFAULT_FEED_CONFIG };
         let currentEpisodeCommentKey = null;
+        let currentEpisodePost = null;
 
         function getUniformIcon(type) {
             if (type === 'search') {
@@ -1301,7 +1305,6 @@
             return isPavithram || isBiggBoss;
         }
 
-        /* Force mobile layout (?m=1) for all Blogger/Blogspot serial hosts */
         function withMobileQuery(rawUrl) {
             try {
                 const parsed = new URL(rawUrl);
@@ -1617,6 +1620,20 @@
             }
         }
 
+        function revealCommentsAfterVideoLoad() {
+            const commentsContainer = document.getElementById('commentsContainer');
+            if (!commentsContainer || !currentEpisodePost) return;
+            commentsContainer.classList.add('ready');
+            loadEpisodeComments(currentEpisodePost);
+        }
+
+        function hideCommentsSection() {
+            const commentsContainer = document.getElementById('commentsContainer');
+            if (!commentsContainer) return;
+            commentsContainer.classList.remove('ready');
+            commentsContainer.innerHTML = '';
+        }
+
         function hideViewerLoader() {
             if (viewerFallbackTimer) {
                 clearTimeout(viewerFallbackTimer);
@@ -1627,6 +1644,7 @@
                 overlay.classList.add('hidden');
             }
             updateTopBackButtonVisibility();
+            revealCommentsAfterVideoLoad();
         }
 
         function closeFullWidthViewer() {
@@ -1637,6 +1655,7 @@
             const viewer = document.getElementById('fullWidthViewer');
             viewer.classList.remove('open');
             viewer.innerHTML = '';
+            hideCommentsSection();
             updateTopBackButtonVisibility();
         }
 
@@ -1658,6 +1677,8 @@
         function openFullWidthBelow(rawUrl, clickedBtn, frameKey = 'other') {
             const safeUrl = withMobileQuery(decodeURIComponent(rawUrl));
             const viewer = document.getElementById('fullWidthViewer');
+
+            hideCommentsSection();
 
             if (clickedBtn) {
                 markActiveWatchButton(clickedBtn);
@@ -1711,11 +1732,9 @@
             viewerFallbackTimer = setTimeout(hideViewerLoader, 3500);
         }
 
-        function getAnonIdentity() {
-            let savedName = '';
+        function getAnonTag() {
             let anonTag = '';
             try {
-                savedName = localStorage.getItem('maaAnonName') || '';
                 anonTag = localStorage.getItem('maaAnonTag') || '';
                 if (!anonTag) {
                     anonTag = 'Anonymous #' + Math.floor(1000 + Math.random() * 9000);
@@ -1724,7 +1743,7 @@
             } catch (e) {
                 anonTag = 'Anonymous';
             }
-            return { savedName, anonTag };
+            return anonTag;
         }
 
         function buildEpisodeCommentKey(post) {
@@ -1759,7 +1778,6 @@
         function renderCommentSectionShell() {
             const container = document.getElementById('commentsContainer');
             if (!container) return;
-            const { savedName, anonTag } = getAnonIdentity();
 
             container.innerHTML = `
                 <section class="comments-section" aria-label="Comments">
@@ -1768,9 +1786,6 @@
                         <span class="comments-count-badge" id="commentsCountBadge">0</span>
                     </div>
                     <div class="comment-composer">
-                        <input type="text" id="anonAuthorInput" class="comment-name-input" maxlength="28"
-                               placeholder="Name (optional — posts as ${escapeHtml(anonTag)})"
-                               value="${escapeHtml(savedName)}">
                         <textarea id="mainCommentInput" class="comment-text-input" maxlength="500"
                                   placeholder="Add an anonymous comment..."></textarea>
                         <div class="comment-composer-actions">
@@ -1890,16 +1905,6 @@
             }
         }
 
-        function resolvePostingAuthor() {
-            const nameInput = document.getElementById('anonAuthorInput');
-            const { anonTag } = getAnonIdentity();
-            const customName = nameInput ? nameInput.value.trim() : '';
-            try {
-                localStorage.setItem('maaAnonName', customName);
-            } catch (e) {}
-            return customName || anonTag;
-        }
-
         async function submitTopComment() {
             const textEl = document.getElementById('mainCommentInput');
             const btn = document.getElementById('postMainCommentBtn');
@@ -1911,7 +1916,7 @@
             btn.disabled = true;
             try {
                 const payload = {
-                    author: resolvePostingAuthor(),
+                    author: getAnonTag(),
                     text,
                     createdAt: Date.now()
                 };
@@ -1957,7 +1962,7 @@
             input.disabled = true;
             try {
                 const payload = {
-                    author: resolvePostingAuthor(),
+                    author: getAnonTag(),
                     text,
                     createdAt: Date.now()
                 };
@@ -1977,6 +1982,8 @@
         function openEpisode(postId, pushHistory = true) {
             const post = allPosts.find(p => p.id === postId);
             if (!post) return;
+
+            currentEpisodePost = post;
 
             if (pushHistory) {
                 history.pushState({ view: 'detail', postId }, '', `#episode-${postId}`);
@@ -2054,15 +2061,13 @@
             document.getElementById('searchToggleBtn').classList.remove('active');
             document.getElementById('detailView').style.display = 'block';
             updateTopBackButtonVisibility();
-            loadEpisodeComments(post);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function showHomeUI() {
-            closeFullWidthViewer();
-            const commentsContainer = document.getElementById('commentsContainer');
-            if (commentsContainer) commentsContainer.innerHTML = '';
+            currentEpisodePost = null;
             currentEpisodeCommentKey = null;
+            closeFullWidthViewer();
             document.getElementById('detailView').style.display = 'none';
             document.getElementById('homeView').style.display = 'block';
         }
