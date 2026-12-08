@@ -632,7 +632,7 @@
             border-color: rgba(59, 130, 246, 0.35);
         }
 
-        /* Fixed 390px Mobile Frame Stage (never stretches responsively on tablets/desktops/wide phones) */
+        /* Fixed 390px Mobile Frame Stage */
         .mobile-frame-stage {
             width: 100%;
             overflow-x: auto;
@@ -661,7 +661,7 @@
             border: 0;
         }
 
-        /* Fixed 390px Mobile Frame Crop (Overridden per channel/show via inline height & topOffset) */
+        /* Fixed 390px Mobile Frame Crop */
         .page-wrapper {
             position: relative;
             width: 390px;
@@ -693,6 +693,220 @@
             background: var(--bg-dark);
             z-index: 10;
             pointer-events: auto;
+        }
+
+        /* YouTube-Style Anonymous Comment Section */
+        .comments-section {
+            max-width: 390px;
+            margin: 0.85rem auto 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 0.9rem;
+        }
+
+        .comments-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .comments-count-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: rgba(100, 116, 139, 0.14);
+            padding: 0.18rem 0.55rem;
+            border-radius: 99px;
+        }
+
+        .comment-composer {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .comment-name-input,
+        .comment-text-input {
+            width: 100%;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-dark);
+            color: var(--text-main);
+            border-radius: 10px;
+            padding: 0.5rem 0.7rem;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .comment-text-input {
+            resize: vertical;
+            min-height: 62px;
+        }
+
+        .comment-name-input:focus,
+        .comment-text-input:focus {
+            border-color: var(--primary);
+        }
+
+        .comment-composer-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.45rem;
+        }
+
+        .comment-submit-btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 99px;
+            padding: 0.42rem 1rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .comment-submit-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .comment-cancel-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            border-radius: 99px;
+            padding: 0.42rem 0.8rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 0.6rem;
+            align-items: flex-start;
+        }
+
+        .comment-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #fff;
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .comment-avatar.reply-avatar {
+            width: 24px;
+            height: 24px;
+            font-size: 0.68rem;
+            background: linear-gradient(135deg, #0d9488, #0284c7);
+        }
+
+        .comment-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .comment-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.78rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .comment-author {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .comment-time {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+        }
+
+        .comment-text {
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--text-main);
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .comment-actions-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .reply-trigger-btn,
+        .toggle-replies-btn {
+            background: transparent;
+            border: none;
+            padding: 0.2rem 0;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .reply-trigger-btn {
+            color: var(--text-muted);
+        }
+
+        .toggle-replies-btn {
+            color: var(--primary);
+        }
+
+        .inline-reply-box {
+            display: none;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-top: 0.45rem;
+        }
+
+        .inline-reply-box.open {
+            display: flex;
+        }
+
+        .replies-thread {
+            display: none;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-top: 0.55rem;
+            padding-left: 0.65rem;
+            border-left: 2px solid var(--border-subtle);
+        }
+
+        .replies-thread.open {
+            display: flex;
+        }
+
+        .comments-empty {
+            text-align: center;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            padding: 1rem 0.5rem;
         }
 
         @media (min-width: 640px) {
@@ -859,6 +1073,9 @@
 
         <!-- Fixed Mobile-Only Frame Viewer Below Card -->
         <div id="fullWidthViewer" class="fullwidth-viewer"></div>
+
+        <!-- Anonymous YouTube-Style Comments -->
+        <div id="commentsContainer"></div>
     </div>
 
     <!-- Bottom Navigation Bar (5 channel tabs) -->
@@ -892,7 +1109,10 @@
             bb8FeedHost: 'https://www.kuthira.shop'
         };
 
+        const FIREBASE_DB_URL = 'https://maa-malayalam-default-rtdb.firebaseio.com/';
+
         let activeFeedConfig = { ...DEFAULT_FEED_CONFIG };
+        let currentEpisodeCommentKey = null;
 
         function getUniformIcon(type) {
             if (type === 'search') {
@@ -1491,6 +1711,269 @@
             viewerFallbackTimer = setTimeout(hideViewerLoader, 3500);
         }
 
+        function getAnonIdentity() {
+            let savedName = '';
+            let anonTag = '';
+            try {
+                savedName = localStorage.getItem('maaAnonName') || '';
+                anonTag = localStorage.getItem('maaAnonTag') || '';
+                if (!anonTag) {
+                    anonTag = 'Anonymous #' + Math.floor(1000 + Math.random() * 9000);
+                    localStorage.setItem('maaAnonTag', anonTag);
+                }
+            } catch (e) {
+                anonTag = 'Anonymous';
+            }
+            return { savedName, anonTag };
+        }
+
+        function buildEpisodeCommentKey(post) {
+            const base = (post.url && post.url !== '#') ? post.url : post.title;
+            return base
+                .toLowerCase()
+                .replace(/^https?:\/\//, '')
+                .replace(/[^a-z0-9]+/g, '_')
+                .replace(/^_+|_+$/g, '')
+                .slice(0, 110);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatRelativeTime(ts) {
+            const diffSec = Math.max(1, Math.floor((Date.now() - (ts || Date.now())) / 1000));
+            if (diffSec < 60) return 'just now';
+            const mins = Math.floor(diffSec / 60);
+            if (mins < 60) return `${mins}m ago`;
+            const hrs = Math.floor(mins / 60);
+            if (hrs < 24) return `${hrs}h ago`;
+            const days = Math.floor(hrs / 24);
+            return `${days}d ago`;
+        }
+
+        function renderCommentSectionShell() {
+            const container = document.getElementById('commentsContainer');
+            if (!container) return;
+            const { savedName, anonTag } = getAnonIdentity();
+
+            container.innerHTML = `
+                <section class="comments-section" aria-label="Comments">
+                    <div class="comments-header">
+                        <span>Comments</span>
+                        <span class="comments-count-badge" id="commentsCountBadge">0</span>
+                    </div>
+                    <div class="comment-composer">
+                        <input type="text" id="anonAuthorInput" class="comment-name-input" maxlength="28"
+                               placeholder="Name (optional — posts as ${escapeHtml(anonTag)})"
+                               value="${escapeHtml(savedName)}">
+                        <textarea id="mainCommentInput" class="comment-text-input" maxlength="500"
+                                  placeholder="Add an anonymous comment..."></textarea>
+                        <div class="comment-composer-actions">
+                            <button type="button" id="postMainCommentBtn" class="comment-submit-btn" onclick="submitTopComment()">Comment</button>
+                        </div>
+                    </div>
+                    <div id="commentList" class="comment-list">
+                        <div class="comments-empty">Loading comments...</div>
+                    </div>
+                </section>
+            `;
+        }
+
+        async function loadEpisodeComments(post) {
+            currentEpisodeCommentKey = buildEpisodeCommentKey(post);
+            renderCommentSectionShell();
+            await refreshComments();
+        }
+
+        async function refreshComments() {
+            const listEl = document.getElementById('commentList');
+            const countEl = document.getElementById('commentsCountBadge');
+            if (!listEl || !currentEpisodeCommentKey) return;
+
+            if (FIREBASE_DB_URL.includes('YOUR-PROJECT-ID')) {
+                listEl.innerHTML = `<div class="comments-empty">Set your Firebase Realtime Database URL in FIREBASE_DB_URL to enable live comments.</div>`;
+                return;
+            }
+
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/comments/${currentEpisodeCommentKey}.json`, { cache: 'no-store' });
+                const data = res.ok ? await res.json() : null;
+
+                if (!data) {
+                    if (countEl) countEl.textContent = '0';
+                    listEl.innerHTML = `<div class="comments-empty">No comments yet. Be the first to comment anonymously!</div>`;
+                    return;
+                }
+
+                const repliesMap = data.replies || {};
+                const topComments = Object.entries(data)
+                    .filter(([key, val]) => key !== 'replies' && val && typeof val === 'object' && val.text)
+                    .map(([id, val]) => ({ id, ...val }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                let totalCount = topComments.length;
+                topComments.forEach(c => {
+                    const rObj = repliesMap[c.id] || {};
+                    totalCount += Object.keys(rObj).length;
+                });
+                if (countEl) countEl.textContent = String(totalCount);
+
+                if (topComments.length === 0) {
+                    listEl.innerHTML = `<div class="comments-empty">No comments yet. Be the first to comment anonymously!</div>`;
+                    return;
+                }
+
+                listEl.innerHTML = topComments.map(c => {
+                    const authorSafe = escapeHtml(c.author || 'Anonymous');
+                    const initial = authorSafe.charAt(0).toUpperCase() || 'A';
+                    const rawReplies = repliesMap[c.id] || {};
+                    const replyList = Object.entries(rawReplies)
+                        .filter(([, r]) => r && r.text)
+                        .map(([rid, r]) => ({ id: rid, ...r }))
+                        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+                    const repliesHtml = replyList.map(r => {
+                        const rAuthor = escapeHtml(r.author || 'Anonymous');
+                        const rInitial = rAuthor.charAt(0).toUpperCase() || 'A';
+                        return `
+                            <div class="comment-item">
+                                <div class="comment-avatar reply-avatar">${rInitial}</div>
+                                <div class="comment-body">
+                                    <div class="comment-meta">
+                                        <span class="comment-author">${rAuthor}</span>
+                                        <span class="comment-time">${formatRelativeTime(r.createdAt)}</span>
+                                    </div>
+                                    <div class="comment-text">${escapeHtml(r.text)}</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    const toggleRepliesBtn = replyList.length > 0
+                        ? `<button type="button" class="toggle-replies-btn" onclick="toggleRepliesThread('${c.id}', this)">▾ ${replyList.length} ${replyList.length === 1 ? 'reply' : 'replies'}</button>`
+                        : '';
+
+                    return `
+                        <div class="comment-item">
+                            <div class="comment-avatar">${initial}</div>
+                            <div class="comment-body">
+                                <div class="comment-meta">
+                                    <span class="comment-author">${authorSafe}</span>
+                                    <span class="comment-time">${formatRelativeTime(c.createdAt)}</span>
+                                </div>
+                                <div class="comment-text">${escapeHtml(c.text)}</div>
+                                <div class="comment-actions-row">
+                                    <button type="button" class="reply-trigger-btn" onclick="openReplyBox('${c.id}')">Reply</button>
+                                    ${toggleRepliesBtn}
+                                </div>
+                                <div id="replyBox-${c.id}" class="inline-reply-box">
+                                    <textarea id="replyInput-${c.id}" class="comment-text-input" style="min-height:48px;" maxlength="500" placeholder="Write an anonymous reply..."></textarea>
+                                    <div class="comment-composer-actions">
+                                        <button type="button" class="comment-cancel-btn" onclick="closeReplyBox('${c.id}')">Cancel</button>
+                                        <button type="button" class="comment-submit-btn" onclick="submitReply('${c.id}')">Reply</button>
+                                    </div>
+                                </div>
+                                <div id="repliesThread-${c.id}" class="replies-thread">
+                                    ${repliesHtml}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (e) {
+                listEl.innerHTML = `<div class="comments-empty">Could not load comments right now.</div>`;
+            }
+        }
+
+        function resolvePostingAuthor() {
+            const nameInput = document.getElementById('anonAuthorInput');
+            const { anonTag } = getAnonIdentity();
+            const customName = nameInput ? nameInput.value.trim() : '';
+            try {
+                localStorage.setItem('maaAnonName', customName);
+            } catch (e) {}
+            return customName || anonTag;
+        }
+
+        async function submitTopComment() {
+            const textEl = document.getElementById('mainCommentInput');
+            const btn = document.getElementById('postMainCommentBtn');
+            if (!textEl || !currentEpisodeCommentKey) return;
+
+            const text = textEl.value.trim();
+            if (!text) return;
+
+            btn.disabled = true;
+            try {
+                const payload = {
+                    author: resolvePostingAuthor(),
+                    text,
+                    createdAt: Date.now()
+                };
+                await fetch(`${FIREBASE_DB_URL}/comments/${currentEpisodeCommentKey}.json`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                textEl.value = '';
+                await refreshComments();
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function openReplyBox(commentId) {
+            const box = document.getElementById(`replyBox-${commentId}`);
+            const input = document.getElementById(`replyInput-${commentId}`);
+            if (box) box.classList.add('open');
+            if (input) input.focus();
+        }
+
+        function closeReplyBox(commentId) {
+            const box = document.getElementById(`replyBox-${commentId}`);
+            if (box) box.classList.remove('open');
+        }
+
+        function toggleRepliesThread(commentId, btn) {
+            const thread = document.getElementById(`repliesThread-${commentId}`);
+            if (!thread) return;
+            const isOpen = thread.classList.toggle('open');
+            const label = btn.textContent.replace(/^[▾▴]\s*/, '');
+            btn.textContent = `${isOpen ? '▴' : '▾'} ${label}`;
+        }
+
+        async function submitReply(parentCommentId) {
+            const input = document.getElementById(`replyInput-${parentCommentId}`);
+            if (!input || !currentEpisodeCommentKey) return;
+
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.disabled = true;
+            try {
+                const payload = {
+                    author: resolvePostingAuthor(),
+                    text,
+                    createdAt: Date.now()
+                };
+                await fetch(`${FIREBASE_DB_URL}/comments/${currentEpisodeCommentKey}/replies/${parentCommentId}.json`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                await refreshComments();
+                const thread = document.getElementById(`repliesThread-${parentCommentId}`);
+                if (thread) thread.classList.add('open');
+            } finally {
+                input.disabled = false;
+            }
+        }
+
         function openEpisode(postId, pushHistory = true) {
             const post = allPosts.find(p => p.id === postId);
             if (!post) return;
@@ -1571,11 +2054,15 @@
             document.getElementById('searchToggleBtn').classList.remove('active');
             document.getElementById('detailView').style.display = 'block';
             updateTopBackButtonVisibility();
+            loadEpisodeComments(post);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function showHomeUI() {
             closeFullWidthViewer();
+            const commentsContainer = document.getElementById('commentsContainer');
+            if (commentsContainer) commentsContainer.innerHTML = '';
+            currentEpisodeCommentKey = null;
             document.getElementById('detailView').style.display = 'none';
             document.getElementById('homeView').style.display = 'block';
         }
