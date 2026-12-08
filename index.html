@@ -695,9 +695,10 @@
             pointer-events: auto;
         }
 
-        /* YouTube-Style Anonymous Comment Section (Hidden until video loads) */
+        /* YouTube-Style Full-Screen Anonymous Comment Section (Hidden until video loads) */
         #commentsContainer {
             display: none;
+            width: 100%;
         }
 
         #commentsContainer.ready {
@@ -705,20 +706,22 @@
         }
 
         .comments-section {
-            max-width: 390px;
-            margin: 0.85rem auto 1.5rem;
+            width: 100%;
+            margin: 0;
             background: var(--card-bg);
-            border: 1px solid var(--border-subtle);
-            border-radius: 0px;
-            padding: 0.9rem;
+            border-top: 1px solid var(--border-subtle);
+            border-radius: 0;
+            padding: 0.95rem 4% 4.6rem;
         }
 
         .comments-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 0.75rem;
-            font-size: 0.95rem;
+            margin-bottom: 0.85rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.98rem;
             font-weight: 700;
             color: var(--text-main);
         }
@@ -728,17 +731,83 @@
             font-weight: 700;
             color: var(--text-muted);
             background: rgba(100, 116, 139, 0.14);
-            padding: 0.18rem 0.55rem;
+            padding: 0.2rem 0.6rem;
             border-radius: 99px;
         }
 
-        .comment-composer {
+        /* Static YouTube-Style Pinned Bottom Comment Bar */
+        .yt-bottom-comment-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: calc(var(--bottom-nav-height) + var(--safe-bottom));
+            z-index: 140;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-subtle);
+            padding: 0.5rem 3.5%;
             display: flex;
-            flex-direction: column;
-            gap: 0.45rem;
-            margin-bottom: 1rem;
-            padding-bottom: 0.85rem;
-            border-bottom: 1px solid var(--border-subtle);
+            align-items: center;
+            gap: 0.55rem;
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+        }
+
+        body.dark-mode .yt-bottom-comment-bar {
+            box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .yt-bar-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #0d9488);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .yt-bar-input {
+            flex: 1;
+            min-width: 0;
+            height: 38px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-dark);
+            color: var(--text-main);
+            border-radius: 99px;
+            padding: 0 0.95rem;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .yt-bar-input:focus {
+            border-color: var(--primary);
+        }
+
+        .yt-bar-send-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: opacity 0.15s ease, transform 0.12s ease;
+        }
+
+        .yt-bar-send-btn:active {
+            transform: scale(0.95);
+        }
+
+        .yt-bar-send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .comment-text-input {
@@ -751,7 +820,7 @@
             font-size: 14px;
             outline: none;
             resize: vertical;
-            min-height: 62px;
+            min-height: 48px;
         }
 
         .comment-text-input:focus {
@@ -794,22 +863,22 @@
         .comment-list {
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            gap: 0.95rem;
         }
 
         .comment-item {
             display: flex;
-            gap: 0.6rem;
+            gap: 0.65rem;
             align-items: flex-start;
         }
 
         .comment-avatar {
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             background: linear-gradient(135deg, #2563eb, #4f46e5);
             color: #fff;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 700;
             display: flex;
             align-items: center;
@@ -822,7 +891,6 @@
             width: 24px;
             height: 24px;
             font-size: 0.68rem;
-            background: linear-gradient(135deg, #0d9488, #0284c7);
         }
 
         .comment-body {
@@ -849,7 +917,7 @@
         }
 
         .comment-text {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             line-height: 1.45;
             color: var(--text-main);
             word-wrap: break-word;
@@ -907,9 +975,9 @@
 
         .comments-empty {
             text-align: center;
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
-            padding: 1rem 0.5rem;
+            padding: 1.4rem 0.5rem;
         }
 
         @media (min-width: 640px) {
@@ -937,6 +1005,19 @@
                 border-left: 1px solid var(--border-subtle);
                 border-right: 1px solid var(--border-subtle);
                 border-radius: 0;
+            }
+            .yt-bottom-comment-bar {
+                max-width: 680px;
+                left: 50%;
+                transform: translateX(-50%);
+                border-left: 1px solid var(--border-subtle);
+                border-right: 1px solid var(--border-subtle);
+            }
+            .comments-section {
+                max-width: 680px;
+                margin: 0 auto;
+                border-left: 1px solid var(--border-subtle);
+                border-right: 1px solid var(--border-subtle);
             }
             .nav-item .nav-label {
                 font-size: 0.8rem;
@@ -1112,7 +1193,39 @@
             bb8FeedHost: 'https://www.kuthira.shop'
         };
 
-        const FIREBASE_DB_URL = 'https://maa-malayalam-default-rtdb.firebaseio.com';
+        const FIREBASE_DB_URL = 'https://YOUR-PROJECT-ID-default-rtdb.firebaseio.com';
+
+        const AVATAR_GRADIENTS = [
+            'linear-gradient(135deg, #2563eb, #4f46e5)',
+            'linear-gradient(135deg, #0d9488, #0284c7)',
+            'linear-gradient(135deg, #db2777, #9333ea)',
+            'linear-gradient(135deg, #ea580c, #e11d48)',
+            'linear-gradient(135deg, #059669, #0d9488)',
+            'linear-gradient(135deg, #7c3aed, #2563eb)',
+            'linear-gradient(135deg, #d97706, #ea580c)',
+            'linear-gradient(135deg, #e11d48, #be185d)',
+            'linear-gradient(135deg, #0284c7, #0369a1)',
+            'linear-gradient(135deg, #16a34a, #059669)',
+            'linear-gradient(135deg, #9333ea, #c026d3)',
+            'linear-gradient(135deg, #4f46e5, #0284c7)'
+        ];
+
+        function getAvatarGradient(seedKey) {
+            const str = String(seedKey || 'anon');
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                hash |= 0;
+            }
+            return AVATAR_GRADIENTS[Math.abs(hash) % AVATAR_GRADIENTS.length];
+        }
+
+        function formatDisplayAuthor(rawAuthor) {
+            const cleaned = String(rawAuthor || 'Anonymous')
+                .replace(/\s*#\d+\b/g, '')
+                .trim();
+            return cleaned || 'Anonymous';
+        }
 
         let activeFeedConfig = { ...DEFAULT_FEED_CONFIG };
         let currentEpisodeCommentKey = null;
@@ -1133,6 +1246,9 @@
             }
             if (type === 'play') {
                 return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
+            }
+            if (type === 'send') {
+                return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`;
             }
             if (type === 'check') {
                 return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`;
@@ -1732,20 +1848,6 @@
             viewerFallbackTimer = setTimeout(hideViewerLoader, 3500);
         }
 
-        function getAnonTag() {
-            let anonTag = '';
-            try {
-                anonTag = localStorage.getItem('maaAnonTag') || '';
-                if (!anonTag) {
-                    anonTag = 'Anonymous #' + Math.floor(1000 + Math.random() * 9000);
-                    localStorage.setItem('maaAnonTag', anonTag);
-                }
-            } catch (e) {
-                anonTag = 'Anonymous';
-            }
-            return anonTag;
-        }
-
         function buildEpisodeCommentKey(post) {
             const base = (post.url && post.url !== '#') ? post.url : post.title;
             return base
@@ -1785,17 +1887,19 @@
                         <span>Comments</span>
                         <span class="comments-count-badge" id="commentsCountBadge">0</span>
                     </div>
-                    <div class="comment-composer">
-                        <textarea id="mainCommentInput" class="comment-text-input" maxlength="500"
-                                  placeholder="Add an anonymous comment..."></textarea>
-                        <div class="comment-composer-actions">
-                            <button type="button" id="postMainCommentBtn" class="comment-submit-btn" onclick="submitTopComment()">Comment</button>
-                        </div>
-                    </div>
                     <div id="commentList" class="comment-list">
                         <div class="comments-empty">Loading comments...</div>
                     </div>
                 </section>
+                <div class="yt-bottom-comment-bar" role="region" aria-label="Add comment">
+                    <div class="yt-bar-avatar">A</div>
+                    <input type="text" id="mainCommentInput" class="yt-bar-input" maxlength="500"
+                           placeholder="Add a comment..."
+                           onkeydown="if(event.key==='Enter'){event.preventDefault();submitTopComment();}">
+                    <button type="button" id="postMainCommentBtn" class="yt-bar-send-btn" onclick="submitTopComment()" aria-label="Post comment">
+                        ${getUniformIcon('send')}
+                    </button>
+                </div>
             `;
         }
 
@@ -1821,7 +1925,7 @@
 
                 if (!data) {
                     if (countEl) countEl.textContent = '0';
-                    listEl.innerHTML = `<div class="comments-empty">No comments yet. Be the first to comment anonymously!</div>`;
+                    listEl.innerHTML = `<div class="comments-empty">No comments yet. Be the first to comment!</div>`;
                     return;
                 }
 
@@ -1839,25 +1943,29 @@
                 if (countEl) countEl.textContent = String(totalCount);
 
                 if (topComments.length === 0) {
-                    listEl.innerHTML = `<div class="comments-empty">No comments yet. Be the first to comment anonymously!</div>`;
+                    listEl.innerHTML = `<div class="comments-empty">No comments yet. Be the first to comment!</div>`;
                     return;
                 }
 
-                listEl.innerHTML = topComments.map(c => {
-                    const authorSafe = escapeHtml(c.author || 'Anonymous');
+                listEl.innerHTML = topComments.map((c, idx) => {
+                    const displayAuthor = formatDisplayAuthor(c.author);
+                    const authorSafe = escapeHtml(displayAuthor);
                     const initial = authorSafe.charAt(0).toUpperCase() || 'A';
+                    const avatarBg = getAvatarGradient(`${c.id}-${idx}`);
                     const rawReplies = repliesMap[c.id] || {};
                     const replyList = Object.entries(rawReplies)
                         .filter(([, r]) => r && r.text)
                         .map(([rid, r]) => ({ id: rid, ...r }))
                         .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
-                    const repliesHtml = replyList.map(r => {
-                        const rAuthor = escapeHtml(r.author || 'Anonymous');
+                    const repliesHtml = replyList.map((r, rIdx) => {
+                        const rDisplayAuthor = formatDisplayAuthor(r.author);
+                        const rAuthor = escapeHtml(rDisplayAuthor);
                         const rInitial = rAuthor.charAt(0).toUpperCase() || 'A';
+                        const rAvatarBg = getAvatarGradient(`${r.id}-${rIdx}`);
                         return `
                             <div class="comment-item">
-                                <div class="comment-avatar reply-avatar">${rInitial}</div>
+                                <div class="comment-avatar reply-avatar" style="background:${rAvatarBg};">${rInitial}</div>
                                 <div class="comment-body">
                                     <div class="comment-meta">
                                         <span class="comment-author">${rAuthor}</span>
@@ -1875,7 +1983,7 @@
 
                     return `
                         <div class="comment-item">
-                            <div class="comment-avatar">${initial}</div>
+                            <div class="comment-avatar" style="background:${avatarBg};">${initial}</div>
                             <div class="comment-body">
                                 <div class="comment-meta">
                                     <span class="comment-author">${authorSafe}</span>
@@ -1887,7 +1995,7 @@
                                     ${toggleRepliesBtn}
                                 </div>
                                 <div id="replyBox-${c.id}" class="inline-reply-box">
-                                    <textarea id="replyInput-${c.id}" class="comment-text-input" style="min-height:48px;" maxlength="500" placeholder="Write an anonymous reply..."></textarea>
+                                    <textarea id="replyInput-${c.id}" class="comment-text-input" maxlength="500" placeholder="Add a reply..."></textarea>
                                     <div class="comment-composer-actions">
                                         <button type="button" class="comment-cancel-btn" onclick="closeReplyBox('${c.id}')">Cancel</button>
                                         <button type="button" class="comment-submit-btn" onclick="submitReply('${c.id}')">Reply</button>
@@ -1916,7 +2024,7 @@
             btn.disabled = true;
             try {
                 const payload = {
-                    author: getAnonTag(),
+                    author: 'Anonymous',
                     text,
                     createdAt: Date.now()
                 };
@@ -1962,7 +2070,7 @@
             input.disabled = true;
             try {
                 const payload = {
-                    author: getAnonTag(),
+                    author: 'Anonymous',
                     text,
                     createdAt: Date.now()
                 };
